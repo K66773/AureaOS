@@ -6,19 +6,20 @@ State of 27 December 2026. Aurea OS runs programs made for Windows and for Linux
 
 ## Windows programs
 
-123 programs, chosen by the parts of Windows they need: 1 works completely, 13 work in part, 22 start, 7 do not work yet, 80 are not tested.
+123 programs, chosen by the parts of Windows they need: 2 works completely, 14 work in part, 22 start, 9 do not work yet, 76 are not tested.
 
 The programs run in the Windows runtime: a 64-bit Windows 11 that Aurea OS starts in the background, with each program's window on the Aurea desktop. The runtime needs an installation medium from Microsoft. No image I publish contains it, and the step that prepares the runtime from a medium you supply is not built yet, so these results are from my own test setup. A program is not listed as working because its window appeared; a window alone puts it in the group "Starts". Where two times are given, they are the first and the second start in seconds.
 
-### Works (1)
+### Works (2)
 
 Everything on my list for the program is checked, it can be closed and started a second time.
 
 | Program | Built with | What I saw |
 |---|---|---|
 | Command Prompt (cmd) | console | Commands, redirection and batch files checked. Ready in 2 s. |
+| Go | console | MSI setup for version 1.27.5 took 5 min 28 s. I compiled and ran a program in about 2 min. |
 
-### Works in part (13)
+### Works in part (14)
 
 Some functions are checked and work. The rest is unchecked or has a known fault.
 
@@ -26,17 +27,18 @@ Some functions are checked and work. The rest is unchecked or has a known fault.
 |---|---|---|
 | Windows PowerShell 5.1 | .NET console | Script and pipeline checked (37 s while three other checks ran). Modules not checked. |
 | Registry Editor | Win32 | Export checked, far too slow under load (148 s). Search and creating keys not checked. |
-| 7-Zip | Win32 | Starts from the desktop and from Explorer; it has also run on the test laptop. Packing with a password, the options and the context menu are on my list and not checked through. |
-| Microsoft Word | Office, 32-bit | Setup takes 33 minutes. Start picture after 3 s, start page after 7 to 8 s. Writing, saving as DOCX and PDF and opening go through the Aurea file dialog; the files lie in the Documents folder of Aurea OS. About 0.4 s per typed letter, which is too slow. Print preview appears; printing does not work. |
+| 7-Zip | Win32 | Setup took under 5 s. Window after 8.3 / 2.0 s and after 9.4 s on the test laptop. Packing with a password, refusing a wrong one, unpacking and the context menu work; unpacked files are identical byte for byte. Options not checked. |
+| Microsoft Word | Office, 32-bit | Setup takes 33 minutes. Start picture after 3 s, start page after 7 to 8 s (once 20 s). Writing, saving as DOCX and PDF and opening go through the Aurea file dialog; the files lie in the Documents folder of Aurea OS. About 0.4 s per typed letter, which is too slow. Print preview appears. I have not printed anything yet. Microsoft Print to PDF is missing from the installation media. |
 | Audacity | wxWidgets | Start picture, main window and settings can be used; a click shows after about 0.6 s. Two title bars. Sound not checked. |
-| FL Studio | Delphi, very large | Partly checked. Project, sound and extensions are not checked through. |
 | Firefox | own interface, several processes | Pages, tabs and downloads work; the downloaded file lies in the Downloads folder of Aurea OS. Start takes 50 to 60 s. |
 | curl | console | Download over HTTP checked (2.5 s). HTTPS not checked. |
-| CPU-Z | MFC, driver | Partly checked. Not every page is checked. |
-| HWMonitor | MFC, driver | Partly checked. |
-| Rufus | Win32, packed with UPX | Partly checked. On the test laptop its window opened after 40 seconds, and it closed cleanly. |
-| Visual C++ Redistributable x64 | WiX setup | The setup ran, also on the test laptop. Installing and removing are not checked through. |
+| CPU-Z | MFC, driver | Setup and program run, the pages I opened respond, saving goes through the Aurea dialog. "Bench CPU" did not respond. |
+| HWMonitor | MFC, driver | Window in under 6 s, readings after 18 to 28 s. Menus react in 31 to 73 ms, clicks in about 320 ms. Saving goes through the Aurea dialog. |
+| Rufus | Win32, packed with UPX | Main window and About work; on the test laptop the window opened after 40.5 s. No USB device reaches Windows, so its list stays empty. |
+| Visual C++ Redistributable x64 | WiX setup | Installs; on the test laptop it took 208 s. Removing it is not checked. |
 | VirtualBox | Qt, driver | Needs the Visual C++ runtime. Window after 34.3 s, 8.0 s at the second start. Creating a machine works. Starting one does not: the runtime offers no VT-x to its programs. |
+| Node.js | console, JIT | MSI setup for version 26.15.1 took 65 s. A script ran three million iterations and produced the correct SHA-256 hash. I have not checked npm. |
+| CMake | console, Qt | I ran a script with version 4.5.2 that wrote a file. I have not checked project generation or the graphical interface. |
 
 ### Starts (22)
 
@@ -63,25 +65,27 @@ The window appears. I have not checked what the program does after that.
 | DB Browser for SQLite | Qt | 19.0 / 8.0 s |
 | HWiNFO | driver | 4.7 / 7.0 s |
 | CrystalDiskInfo | MFC | Setup 28 s. 12.1 / 9.4 s |
-| Process Explorer | Sysinternals, driver | Setup 28 s. 12.1 / 9.4 s |
-| KeePass | WinForms | Setup 31 s. Runs as a normal user. |
+| KeePass | WinForms | Setup 31 s. I saw its window when I started it by hand; in the test run with no user signed in, none appeared within 90 s. |
+| FL Studio | Delphi, very large | Only its setup has been seen: in the virtual machine its window came after 367 s, on the test laptop it ended after 22 s without one. I have not tested the program itself. |
 | OpenTTD | GDI / OpenGL | Setup 58 s. 9.1 / 1.4 s. Asks for its graphics files. |
 
-### Does not work yet (7)
+### Does not work yet (9)
 
-Installed, but unusable for the reason named.
+I could not use these programs after installation. For Git, setup itself stalled.
 
 | Program | Built with | What I saw |
 |---|---|---|
-| WinMerge | MFC | Setup 118 s. The program opens inside Windows, but its window does not appear on the Aurea desktop. A correction exists and is not checked. |
-| Notepad++ | Win32, Scintilla | Setup 21 s. Same fault: open inside Windows, no window on the Aurea desktop. |
-| VLC | Qt | Setup 197 s. Same fault, and the process keeps running after closing. |
-| HeidiSQL | Delphi | Setup 28 s. Same fault. |
+| WinMerge | MFC | Setup 118 s. The window appeared inside Windows after 1.1 / 0.7 s. It did not appear on the Aurea desktop. A correction exists and is not checked. |
+| Notepad++ | Win32, Scintilla | Setup 21 s. The window appeared inside Windows after 9.8 / 2.3 s. I could not see it on the Aurea desktop. I have not checked the fix. |
+| VLC | Qt | Setup 197 s. The window appeared inside Windows after 2.9 / 1.4 s. I could not see it on the Aurea desktop. I have not checked the fix. The process keeps running after closing. |
+| HeidiSQL | Delphi | Setup 28 s. The window appeared inside Windows after 11.7 / 5.4 s. I could not see it on the Aurea desktop. I have not checked the fix. |
 | Greenshot | WinForms | Setup 23 s. The start ends with code 0xff. |
-| HandBrake | .NET | Setup 50 s. Asks for another .NET version than the one installed. |
-| MuseScore | Qt / QML | Setup 105 s. Start window after 74 s; it did not respond. |
+| HandBrake | .NET | Setup 50 s. Asks for a version of .NET other than 8. |
+| MuseScore | Qt / QML | Setup 105 s. Start window after 74 s; it did not respond. I have not tried again. |
+| FFmpeg | console | Version 9.1 starts but stops without an error message when encoding H.264 and AAC. The output is only 48 bytes. |
+| Git for Windows | MSYS | Silent setup for version 2.56.1 copies the files, but the final script was still running after 20 minutes. I have not tested Git itself. |
 
-### Not tested yet (80)
+### Not tested yet (76)
 
 | Area | Programs |
 |---|---|
@@ -91,10 +95,10 @@ Installed, but unusable for the reason named.
 | Office and documents | Microsoft Excel, Microsoft PowerPoint, LibreOffice, Foxit PDF Reader, Adobe Acrobat Reader, Calibre, Scribus, Zotero |
 | Pictures and graphics | Paint.NET, GIMP, Inkscape, Krita, Blender, FreeCAD, ShareX, ImageMagick |
 | Sound and music | Winamp 5, AIMP, MusicBee, REAPER, LMMS |
-| Video | mpv, OBS Studio, Shotcut, FFmpeg |
+| Video | mpv, OBS Studio, Shotcut |
 | Internet | Google Chrome, Opera, Thunderbird, FileZilla, Discord, Telegram Desktop |
-| Development | Visual Studio Code, Git for Windows, Node.js, Eclipse Temurin (Java), IntelliJ IDEA Community, .NET SDK, Visual Studio Build Tools, Go, Rust, CMake, AutoHotkey, Arduino IDE |
-| Hardware and system | GPU-Z, CrystalDiskMark, Prime95, Cinebench R23, Process Monitor, Autoruns, VeraCrypt, Bitwarden, Malwarebytes AdwCleaner |
+| Development | Visual Studio Code, Eclipse Temurin (Java), IntelliJ IDEA Community, .NET SDK, Visual Studio Build Tools, Rust, AutoHotkey, Arduino IDE |
+| Hardware and system | GPU-Z, CrystalDiskMark, Prime95, Cinebench R23, Process Explorer, Process Monitor, Autoruns, VeraCrypt, Bitwarden, Malwarebytes AdwCleaner |
 | Runtimes and installers | .NET Desktop Runtime 8, .NET Framework 3.5, DirectX runtime (June 2010), WebView2 runtime, winget |
 | Games | Minesweeper X, DOSBox, ScummVM, Chocolate Doom with Freedoom, SuperTux, Battle for Wesnoth, Luanti, SuperTuxKart, Steam |
 
