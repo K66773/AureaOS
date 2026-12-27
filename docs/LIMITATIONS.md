@@ -1,10 +1,39 @@
-# Limitations of Milestone 1.1
+# Limitations
+
+**Aurea OS is an experimental developer preview. It is not suitable for daily use.**
+
+## Milestone 2
+
+This is the state I reached on 27 December 2026 with version 0.2.9 (development build 3236). I have installed and updated the system on my ASUS X555LA. The HP EliteBook 840 G8 has run earlier builds only. Everything else was checked in QEMU.
+
+### Known faults
+
+| Fault | Effect and current state |
+|---|---|
+| Slow downloads | About 200 KB/s in a virtual machine, below what the line allows. |
+| Previous build lost after a damaged download | The spare start partition is emptied before the download is checked. The running system is not touched, but the previous build as the way back is lost. I have corrected the order in the source. The correction is not in a build yet. |
+| First press of "Update" on the installation stick | Can answer "The disk could not be read. Try again in a moment." The second press works. |
+| Windows stops responding | In one of two runs in a virtual machine, Windows stopped responding after its start. Aurea OS stayed usable. |
+| Name resolution in the Windows runtime | Setups that need it fail (Office setup). |
+
+Taking program and runtime files back when a new build does not start is covered by host tests only. See [UPDATES.md](UPDATES.md) for what I have verified.
+
+### What is still missing for daily use
+
+- **Graphics acceleration.** Everything is drawn in software. Direct3D and OpenGL programs have to wait for acceleration.
+- Driver packages from the update server and device pass-through for more than the wireless card.
+- Disk encryption, suspend to RAM, printing and Bluetooth.
+- A browser of its own.
+- Package signatures that prove a publisher. The two program package formats in use check a keyed checksum whose key is in the source and the SDK. It detects a damaged file. Every publisher is shown as unknown. The next format checks a real signature against publisher keys, but is not the default yet. System updates have their own signing key, which is not in the source.
+- Translations. The system is English only.
+
+## Milestone 1.1 (build 02450)
 
 **Aurea OS Milestone 1.1 is an experimental developer preview. It is not suitable for daily use.**
 
-**Build 02450 has been tested in QEMU only.** Nothing on this page, good or bad, has been checked on a physical machine for this build. UI bugs, latency and missing functionality are expected. This page lists what I know about; there are certainly more.
+**Build 02450 has been tested in QEMU only.** Nothing in this section, good or bad, has been checked on a physical machine for this build. UI bugs, latency and missing functionality are expected. This section lists what I know about. There are certainly more defects.
 
-## Known defects
+### Known defects
 
 Seen with build 02450:
 
@@ -24,61 +53,61 @@ Seen with Milestone 1 (build 02416) and not rechecked:
 | `power shutdown` under KVM | In one test the VM did not power off. | Close the QEMU window. |
 | Dropped keystrokes | Fast typing into the Run dialog lost characters. | Start programs from the terminal. |
 
-## Boot performance
+### Boot performance
 
 With the 1.1 launcher on one Windows 11 host (QEMU 11.0, WHPX, one virtual CPU), the desktop's main loop started about 34 seconds after QEMU started, in every one of ten sessions. The Linux guest on SoftCPU was ready 2.5–2.7 seconds after the domain started. Under nested KVM, Linux on VMX was ready 11–17 seconds after boot. These are single-host observations, not benchmarks.
 
 The shipped configuration logs at trace level to the serial port, which costs time.
 
-## Graphics and frame pacing
+### Graphics and frame pacing
 
 - Everything is drawn in software into the UEFI framebuffer. There is no GPU driver and no acceleration.
 - The resolution is whatever the firmware (or QEMU's EDID) provides; it cannot be changed at runtime.
 - Window dragging, resizing and full-screen redraws are slow, and frame pacing is uneven.
 - Visual glitches and inconsistent window behaviour are expected.
 
-## Input
+### Input
 
 - German QWERTZ is the default layout; US QWERTY is available per session with `keyboard layout set ENG`. No other layouts, no IME, no dead keys.
 - Input latency is noticeable, especially while the desktop redraws.
 - Laptop touchpads (I2C-HID) do not work.
 
-## Programs
+### Programs
 
 - Native applications run in Ring 3. Browser, Notepad, Snake Arena and the Freedoom package (install and start) were exercised with build 02450.
 - Only one native program runs at a time.
 - The desktop and system applications run in kernel mode.
 
-## File systems and storage
+### File systems and storage
 
 - The release image keeps C: in memory. Nothing survives a shutdown, including installed packages.
 - AureaFS is implemented but not used by the release image.
 - USB mass storage is detected but no file system on it is mounted.
 - File system performance has not been measured for this release.
 
-## Drivers
+### Drivers
 
 - **Through Linux:** network only. In 02450 the Linux guest drives an assigned network card when an Intel IOMMU (VT-d) is present; verified with QEMU's `e1000` under WHPX and KVM. Wi-Fi, storage, input and audio do not go through Linux yet.
 - **Native:** the UEFI framebuffer, PS/2 keyboard, USB UHCI and xHCI with HID and mass-storage devices, Intel e1000 Ethernet (used when no IOMMU is present), AHCI, NVMe (detection), AC97 and HD Audio, and ACPI power control. Audio was not verified for this release.
 - There is no support for GPUs, Wi-Fi, Bluetooth devices, webcams or card readers, even where commands or settings for those areas exist.
 
-## SMP
+### SMP
 
 The release configuration starts one CPU (`boot.cores=1`). Milestone 1 ran on four virtual CPUs in QEMU with `boot.cores=all`; I have not retested that with 02450. Multi-core operation has not been tested on hardware or in long runs.
 
-## SoftCPU
+### SoftCPU
 
 Included since 1.1, used for the Linux guest when VMX is not usable. Its translation cache is not W^X, and its isolation has not been audited. See [SOFTCPU.md](SOFTCPU.md).
 
-## Memory management
+### Memory management
 
 1 GiB of guest memory is the tested configuration. Memory released by applications is not returned to the system until they exit.
 
-## Crash handling
+### Crash handling
 
 A kernel fault stops the system with a red error screen that shows the error name, fault address and registers. Details are written to the serial log. There is no automatic restart and no crash dump file.
 
-## Security
+### Security
 
 Milestone 1.1 is not a hardened operating system. Do not store sensitive data in it, and do not use it as your primary computing environment.
 

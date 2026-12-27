@@ -1,89 +1,82 @@
 # Introducing Aurea OS
 
-Aurea OS is a 64-bit operating system I am building from scratch. It has its own UEFI boot loader and its own kernel, Zero Core, with a scheduler, memory management, a desktop (Horizon) and a command environment (Aura). It is not a Linux distribution. Linux appears in one role only: as a guest that Zero Core starts and controls, and since Milestone 1.1, as the driver for a device that Zero Core hands to it.
+Aurea OS is a 64-bit operating system I am building from scratch. It has its own UEFI boot loader and its own kernel, Zero Core, with a scheduler, memory management, a desktop (Horizon) and a command environment (Aura). It is not a Linux distribution. Linux appears in two roles, both started and controlled by Zero Core: as a driver domain for devices Aurea has no driver of its own for, and as the runtime for Linux programs. Windows programs run in a runtime of their own.
 
 I develop Aurea alone. I use AI-assisted tools throughout; the architecture and the decisions are mine.
 
-## Milestone 1.1 — Linux drives its first device
+## Milestone 2 — Installation and updates
 
-In Milestone 1, Linux booted inside a guest under Zero Core and gave you a Bash prompt, but it could not touch any hardware. In 1.1 it does real driver work for Aurea for the first time: Zero Core assigns the network card to the Linux guest, the unmodified Linux `e1000` driver runs it, and every packet travels between that driver and Aurea's own TCP/IP stack over a channel that Zero Core controls.
+Milestone 1.1 was a live image for QEMU. The system now installs to a disk, starts from it and updates itself over the network. This is the state I reached on 27 December 2026 with version 0.2.9 (development build 3236).
 
-![Aura terminal: net status reports "driver: Linux e1000 on PCI 8086:100e, DMA isolated by the IOMMU"](assets/screenshots/m11-linux-e1000.png)
+- **Installation.** The guided setup covers the disk, keyboard, account and network. The installed system keeps files and settings on its AFS 3 (AureaFS) volume. See [docs/INSTALL_DISK.md](docs/INSTALL_DISK.md).
+- **Updates over the network.** The system checks an update against a signed list, writes it to the spare start partition and tries the new build once. If it fails to start, the system returns to the previous build. An update can also replace programs and runtime files on the system volume.
+- **Updates from a stick.** I can bring an installed system to a newer build without a network and keep the account, files and settings. I used this on my ASUS X555LA to reach 0.2.8, then updated to 0.2.9 over the network. See [docs/UPDATES.md](docs/UPDATES.md).
+- **Windows and Linux programs.** Unmodified programs run in their respective runtimes. On the ASUS laptop I ran 7-Zip, the Windows command prompt and the Visual C++ redistributable setup, with their windows on the Horizon desktop. Chrome for Linux has started there too. The Windows runtime needs a Windows installation medium from Microsoft, which is not included.
+- **Native programs.** Explorer, Settings, Task Manager, Notepad, Gallery, Archive, the Aura terminal and the package installer Crown.
+- **Wireless and other hardware.** The Linux driver domain drives the Atheros wireless card on the ASUS laptop, and Aurea OS keeps its own network stack. Since build 3235 the driver domain starts with the system. After a restart the laptop was back on its wireless network without my doing anything. Sound and the touchpad work there with native drivers. USB sticks with FAT32 and exFAT can be read and written.
 
-*Build 02450 in QEMU on Windows (WHPX). `ping` and DHCP go through the Linux driver; `net status` names it.*
+### What it does not show yet
 
-What 1.1 adds:
+- Graphics acceleration for Direct3D and OpenGL programs.
+- Driver packages from the update server and wider device pass-through through the Linux driver domain.
+- Disk encryption, suspend to RAM, printing, Bluetooth or a browser of its own.
+- Program package signatures that prove a publisher, or translations beyond English.
+- Broad hardware and application compatibility. I have installed and updated the system on one laptop. The way back for program and runtime files is covered by host tests only. There are also faults in the update and Windows runtime paths.
 
-- **Device assignment.** At boot, Zero Core gives the network card to the Linux guest: a virtual PCI bus with the card's configuration space, its MMIO and I/O ranges and its interrupt. An Intel IOMMU (VT-d) confines the card's DMA to the guest's memory. Without an IOMMU nothing is assigned, and Aurea uses its own e1000 driver instead.
-- **A driver that comes back.** A small Linux module hands received frames to Aurea and transmits Aurea's frames unchanged. Linux has no IP address on the card; addresses, ARP, TCP, DHCP and DNS stay in Aurea.
-- **Linux on hosts without usable VMX.** If the CPU cannot give Aurea the VMX features it needs, as under QEMU with WHPX on Windows, the guest now runs on SoftCPU, Aurea's x86-64 binary translator. Linux is ready about 2.5 seconds after the domain starts, and Bash works there too. Milestone 1 had no Linux guest on Windows hosts at all.
-- **More to try.** The image includes a Browser, Notepad, Snake Arena and a package with Freedoom, a native port of id Software's DOOM engine with free game data.
+See [docs/LIMITATIONS.md](docs/LIMITATIONS.md) for the known faults and what is missing for daily use.
 
-![Browser showing info.cern.ch, loaded through the Linux-driven network card](assets/screenshots/m11-browser.png)
-
-What 1.1 does not show yet:
-
-- **Real hardware.** Everything above was verified in QEMU: on Windows (WHPX, SoftCPU) and on Linux (KVM, nested VMX). **Build 02450 has not been booted on a physical machine.** The last hardware results, from my HP laptop, are for build 02412 (Milestone 1).
-- One device class (network), and in practice one driver (`e1000`). The guest kernel has more drivers and Aurea picks one by the device's PCI ID, but no other device has gone through this path in my tests.
-- No Wi-Fi. No storage, input or audio through Linux yet.
-- The isolation has not been audited or tested against a hostile guest.
-
-More detail: [docs/LINUX_GUEST.md](docs/LINUX_GUEST.md) and [docs/SOFTCPU.md](docs/SOFTCPU.md).
+Diagnostics are off unless switched on. They contain hardware and system data only, no files, account or network names, or network addresses. Details are in the [privacy notice](https://dotrock.eu/privacy.html). I keep the journal and status at [dotrock.info](https://dotrock.info).
 
 ## Run Aurea OS
 
-Download from the [Milestone 1.1 release](../../releases/tag/milestone-1.1): `AureaOS-Milestone1.1-build02450.img`, `AureaOS-Milestone1.1-tools.zip` and `SHA256SUMS.txt`.
+The Milestone 2 installation image is not attached yet. The first installation image for download will be version 0.3. I will attach it with its checksums and the third-party source archive once the exact files have passed an installation test.
 
-**In QEMU (recommended).** Install [QEMU for Windows](https://qemu.weilnetz.de/w64/), put the image and checksums next to the extracted tools and run `Aurea Live VM.cmd`. Log in as `aura` with password `root`. The 1.1 launcher starts a `q35` machine with an Intel IOMMU and an `e1000` card, which is what lets Linux drive the card. Linux hosts and details: [docs/INSTALL_QEMU.md](docs/INSTALL_QEMU.md).
+Until then the only image for download is the live image from the [Milestone 1.1 release](../../releases/tag/milestone-1.1): `AureaOS-Milestone1.1-build02450.img`, `AureaOS-Milestone1.1-tools.zip` and `SHA256SUMS.txt`. The following instructions apply to that image only.
 
-**On Intel hardware.** Write the image to a USB drive with `Aurea Live boot.cmd`, disable Secure Boot, enable Intel Virtualization Technology and boot the drive in UEFI mode: [docs/HARDWARE_BOOT.md](docs/HARDWARE_BOOT.md). Build 02450 itself has not been tested on hardware.
+**In QEMU (recommended).** Install QEMU for Windows, put the image and checksums next to the extracted tools and run `Aurea Live VM.cmd`. Log in as `aura` with password `root`. The 1.1 launcher starts a `q35` machine with an Intel IOMMU and an `e1000` card, which is what lets Linux drive the card. Linux hosts and details are in [docs/INSTALL_QEMU.md](docs/INSTALL_QEMU.md).
 
-| Environment | Aurea desktop | Linux guest and Bash | Network card driven by Linux |
-|---|---|---|---|
-| QEMU/WHPX on Windows (1.1 launcher) | Works | Works on SoftCPU (build 02450) | Works (build 02450, `e1000` + Intel IOMMU) |
-| QEMU/KVM on Linux, nested VMX | Works | Works on VMX (build 02450) | Works (build 02450, `e1000` + Intel IOMMU) |
-| Intel PC, VT-x + EPT | Experimental | Verified on an HP EliteBook 840 G8 with build 02412 | Not tested |
-| AMD processors | Not tested | Not tested | Not tested |
+**On Intel hardware.** Write the image to a USB drive with `Aurea Live boot.cmd`, disable Secure Boot, enable Intel Virtualization Technology and boot the drive in UEFI mode. See [docs/HARDWARE_BOOT.md](docs/HARDWARE_BOOT.md). Build 02450 itself has not been tested on hardware.
 
-## Linux guest & GNU Bash
+The installed system creates your own account during the guided setup. There will be no preset account in the 0.3 image.
 
-Linux starts automatically during boot. In the Aura terminal:
+## Where I have tested it
 
-```
-Aura C:/> bash
-root@linux:~# uname -a
-Linux (none) 6.18.49 #2 SMP PREEMPT_DYNAMIC Tue Nov 24 00:18:01 CET 2026 x86_64 GNU/Linux
-root@linux:~# exit
-Aura C:/>
-```
+| Environment | Build | Result |
+|---|---|---|
+| QEMU | Milestone 2 development builds | Installed system, network and stick updates, program and runtime file updates, recovery partition refresh, damaged download retry |
+| ASUS X555LA | Milestone 2 development builds through 3236 | Installed system, network and stick updates, program and runtime file updates, Atheros wireless through Linux, native sound and touchpad, Windows and Linux programs |
+| HP EliteBook 840 G8 | Earlier builds through 02412 in Milestone 1 | Desktop and Linux guest with Bash on VMX. Installation of the current build is still to be tested. |
+| QEMU/WHPX on Windows (1.1 launcher) | 02450 | Desktop, Linux and Bash on SoftCPU, `e1000` driven by Linux with an Intel IOMMU |
+| QEMU/KVM on Linux, nested VMX | 02450 | Desktop, Linux and Bash on VMX, `e1000` driven by Linux with an Intel IOMMU |
+| AMD processors | | Not tested |
 
-That output is from build 02450 under WHPX, where Linux runs on SoftCPU. `exit` or Ctrl+D returns to Aura; Ctrl+] leaves Bash running in the background, and `bash` reattaches.
+## Milestone 1.1 — Linux drives its first device
 
-## Current state & limitations
+In build 02450 Zero Core assigns a network card to the Linux guest when an Intel IOMMU (VT-d) is present. The unmodified Linux `e1000` driver runs it and frames cross to Aurea's own network stack. Without usable VMX the guest runs on SoftCPU, Aurea's x86-64 binary translator. I verified those paths in QEMU. Build 02450 has not been booted on hardware.
 
-- Verified in QEMU only. Ten sessions of 02450 under WHPX and two under KVM reached Linux ready with the network card bound by Linux every time; none froze or crashed.
-- One CPU by default (`boot.cores=1`), as in Milestone 1.
-- C: is held in memory in the release image; nothing persists across a restart.
-- Software rendering, noticeable UI latency, German QWERTZ keyboard by default (`keyboard layout set ENG` for US).
-- When `bash` starts, the guest's driver-service messages from boot appear above the first prompt.
-- Not hardened: the development account is an administrator with a public password, and nothing is encrypted.
+![Aura terminal with the Linux-driven network card](assets/screenshots/m11-linux-e1000.png)
 
-Full list: [docs/LIMITATIONS.md](docs/LIMITATIONS.md).
+*Build 02450 in QEMU on Windows (WHPX).*
+
+The 1.1 live image includes Browser, Notepad, Snake Arena and a Freedoom package. Its C: drive is held in memory and nothing persists across a restart. See [docs/LINUX_GUEST.md](docs/LINUX_GUEST.md) and [docs/SOFTCPU.md](docs/SOFTCPU.md).
+
+### GNU Bash and Linux integration
+
+In the Milestone 1.1 image, Linux starts automatically during boot. In the Aura terminal, `bash` opens GNU Bash inside the guest. `exit` or Ctrl+D returns to Aura. Ctrl+] leaves Bash running in the background, and `bash` reattaches.
 
 ## SDK & documentation
 
-- [docs/LINUX_GUEST.md](docs/LINUX_GUEST.md): the Linux guest, device assignment and the network path
-- [docs/SOFTCPU.md](docs/SOFTCPU.md): running the guest without VMX
-- [docs/INSTALL_QEMU.md](docs/INSTALL_QEMU.md): QEMU on Windows and Linux
-- [docs/HARDWARE_BOOT.md](docs/HARDWARE_BOOT.md): USB boot on Intel hardware, step by step
+- [docs/INSTALL_DISK.md](docs/INSTALL_DISK.md) and [docs/UPDATES.md](docs/UPDATES.md) describe the installed system and updates in Milestone 2.
+- [docs/LIMITATIONS.md](docs/LIMITATIONS.md) describes the current state and keeps the earlier Milestone 1.1 results.
+- [docs/LINUX_GUEST.md](docs/LINUX_GUEST.md) and [docs/SOFTCPU.md](docs/SOFTCPU.md) describe the guest, device assignment, network path and running the guest without VMX in Milestone 1.1.
+- [docs/INSTALL_QEMU.md](docs/INSTALL_QEMU.md) and [docs/HARDWARE_BOOT.md](docs/HARDWARE_BOOT.md) cover the Milestone 1.1 live image.
 - [docs/SDK.md](docs/SDK.md) and [`sdk/`](sdk): native applications (MIT licence)
-- [docs/APPLICATIONS.md](docs/APPLICATIONS.md), [docs/COMMANDS.md](docs/COMMANDS.md), [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): written for Milestone 1 and not fully rechecked for 1.1
+- [docs/APPLICATIONS.md](docs/APPLICATIONS.md), [docs/COMMANDS.md](docs/COMMANDS.md), [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) were written for Milestone 1, with some sections updated for 1.1.
 
 ## Next
 
-- Boot 1.1 on hardware and get the network path working with a physical Intel network card behind VT-d.
-- Wi-Fi through the same path: driver, firmware, and the scan and join operations Aurea still lacks.
-- Input and storage as the next device classes, with recovery when a driver fails.
+- Install the current system on my HP EliteBook 840 G8 and test its Intel wireless card through the Linux driver domain.
+- Prepare and test the installation image for download. It must come without a preset account or the programs I imported for testing.
 
 ## Developer
 
