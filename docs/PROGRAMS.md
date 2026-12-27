@@ -2,7 +2,7 @@
 
 State of 27 December 2026. Aurea OS runs programs made for Windows and for Linux without changing them. This page lists every program on my two test lists with what I saw. The groups say how far each one was checked. The same lists, kept current, are at [dotrock.info](https://dotrock.info/programs.html).
 
-**Everything here was checked in a virtual machine, where Aurea OS itself runs inside QEMU.** That makes every time slower than on a real computer. On my test laptop 7-Zip, the command prompt, the Visual C++ setup and Chrome for Linux have run; the lists have not been measured on hardware.
+**Everything here was checked in a virtual machine, where Aurea OS itself runs inside QEMU.** That makes every time slower than on a real computer. On my test laptop, an ASUS X555LA, 7-Zip, Rufus, the command prompt and the Visual C++ setup have run. Its own reports from 27 December 2026 give two times: the 7-Zip file manager had its window after 9 seconds, Rufus 4.14 after 40. Chrome for Linux has started there too. The lists as a whole have not been measured on hardware.
 
 ## Windows programs
 
@@ -34,7 +34,7 @@ Some functions are checked and work. The rest is unchecked or has a known fault.
 | curl | console | Download over HTTP checked (2.5 s). HTTPS not checked. |
 | CPU-Z | MFC, driver | Partly checked. Not every page is checked. |
 | HWMonitor | MFC, driver | Partly checked. |
-| Rufus | Win32, packed with UPX | Partly checked. |
+| Rufus | Win32, packed with UPX | Partly checked. On the test laptop its window opened after 40 seconds, and it closed cleanly. |
 | Visual C++ Redistributable x64 | WiX setup | The setup ran, also on the test laptop. Installing and removing are not checked through. |
 | VirtualBox | Qt, driver | Needs the Visual C++ runtime. Window after 34.3 s, 8.0 s at the second start. Creating a machine works. Starting one does not: the runtime offers no VT-x to its programs. |
 
