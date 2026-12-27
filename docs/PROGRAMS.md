@@ -1,6 +1,6 @@
 # Tested programs
 
-State of 27 December 2026. Aurea OS runs programs made for Windows and for Linux without changing them. This page lists every program on my two test lists with what I saw. A program is not listed as working because its window appeared: the groups say how far each one was checked. The same lists, kept current, are at [dotrock.info](https://dotrock.info/programs.html).
+State of 27 December 2026. Aurea OS runs programs made for Windows and for Linux without changing them. This page lists every program on my two test lists with what I saw. The groups say how far each one was checked. The same lists, kept current, are at [dotrock.info](https://dotrock.info/programs.html).
 
 **Everything here was checked in a virtual machine, where Aurea OS itself runs inside QEMU.** That makes every time slower than on a real computer. On my test laptop 7-Zip, the command prompt, the Visual C++ setup and Chrome for Linux have run; the lists have not been measured on hardware.
 
@@ -8,7 +8,7 @@ State of 27 December 2026. Aurea OS runs programs made for Windows and for Linux
 
 123 programs, chosen by the parts of Windows they need: 1 works completely, 13 work in part, 22 start, 7 do not work yet, 80 are not tested.
 
-The programs run in the Windows runtime: a 64-bit Windows 11 that Aurea OS starts in the background, with each program's window on the Aurea desktop. The runtime needs an installation medium from Microsoft. No image I publish contains it, and the step that prepares the runtime from a medium you supply is not built yet, so these results are from my own test setup. Where two times are given, they are the first and the second start in seconds.
+The programs run in the Windows runtime: a 64-bit Windows 11 that Aurea OS starts in the background, with each program's window on the Aurea desktop. The runtime needs an installation medium from Microsoft. No image I publish contains it, and the step that prepares the runtime from a medium you supply is not built yet, so these results are from my own test setup. A program is not listed as working because its window appeared; a window alone puts it in the group "Starts". Where two times are given, they are the first and the second start in seconds.
 
 ### Works (1)
 
@@ -102,7 +102,7 @@ Installed, but unusable for the reason named.
 
 176 programs from Debian, from version 8 to 13. 85 of them have run inside Aurea OS: 59 work, 14 work with faults, of 11 only the start was seen and 1 does not work. The other 91 are not tested in Aurea OS.
 
-Each program is installed from its unmodified Debian package, opened, looked at in a picture and closed with Alt+F4. Some also got a small task, such as opening a file or calculating; the last column says which. Typing and a second start were measured only where the last column says so. Checked with my working builds of 26 December 2026. The runtime used hardware virtualization; 5 programs were also run on SoftCPU, my binary translator. The test machine had no sound device.
+I packed the Debian packages of each program, as they are, into one file. That file was installed, the program opened, looked at in a picture and closed with Alt+F4. Some also got a small task, such as opening a file or calculating; the last column says which. Typing and a second start were measured only where the last column says so. Checked with my working builds of 26 December 2026. The runtime used hardware virtualization; 5 programs were also run on SoftCPU, my binary translator. The test machine had no sound device.
 
 ### Works (59)
 
