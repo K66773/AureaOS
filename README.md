@@ -67,6 +67,7 @@ In the Milestone 1.1 image, Linux starts automatically during boot. In the Aura 
 ## SDK & documentation
 
 - [docs/INSTALL_DISK.md](docs/INSTALL_DISK.md) and [docs/UPDATES.md](docs/UPDATES.md) describe the installed system and updates in Milestone 2.
+- [docs/PROGRAMS.md](docs/PROGRAMS.md) lists every Windows and Linux program I have tested, sorted by how well it works.
 - [docs/LIMITATIONS.md](docs/LIMITATIONS.md) describes the current state and keeps the earlier Milestone 1.1 results.
 - [docs/LINUX_GUEST.md](docs/LINUX_GUEST.md) and [docs/SOFTCPU.md](docs/SOFTCPU.md) describe the guest, device assignment, network path and running the guest without VMX in Milestone 1.1.
 - [docs/INSTALL_QEMU.md](docs/INSTALL_QEMU.md) and [docs/HARDWARE_BOOT.md](docs/HARDWARE_BOOT.md) cover the Milestone 1.1 live image.
