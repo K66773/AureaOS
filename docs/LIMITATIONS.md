@@ -23,6 +23,7 @@ Taking program and runtime files back when a new build does not start is covered
 - **Graphics acceleration.** Everything is drawn in software. Direct3D and OpenGL programs have to wait for acceleration.
 - Driver packages from the update server and device pass-through for more than the wireless card.
 - Disk encryption, suspend to RAM, printing and Bluetooth.
+- The Windows runtime for everyone. It needs a Windows installation medium from Microsoft, and no image I publish contains one. The step that takes an ISO you download or supply and prepares the runtime from it is not built yet.
 - A browser of its own.
 - Package signatures that prove a publisher. The two program package formats in use check a keyed checksum whose key is in the source and the SDK. It detects a damaged file. Every publisher is shown as unknown. The next format checks a real signature against publisher keys, but is not the default yet. System updates have their own signing key, which is not in the source.
 - Translations. The system is English only.
