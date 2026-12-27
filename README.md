@@ -6,9 +6,9 @@ I develop Aurea alone. I use AI-assisted tools throughout; the architecture and 
 
 ## Milestone 2 — Installation and updates
 
-Milestone 1.1 was a live image for QEMU. The system now installs to a disk, starts from it and updates itself over the network. This is the state I reached on 27 December 2026 with version 0.2.11 (development build 3243).
+Milestone 1.1 was a live image for QEMU. The system now installs to a disk, starts from it and updates itself over the network. This is the state I reached on 27 December 2026 with version 0.2.12 (development build 3244).
 
-In QEMU with KVM I updated from 0.2.10 to 0.2.11 from the stick and over the network. The stick update kept my account. Downloading, checking and installing 117 MB took 134 seconds over the network. The first start checked only what the update changed, which took 0.8 to 2.3 seconds. I have yet to run 0.2.11 on real hardware.
+In QEMU with KVM I updated from 0.2.11 to 0.2.12 from the stick and over the network. The stick update kept my account and the system started after a power cut. The 117 MB update took 130 seconds over the network. I have yet to run 0.2.12 on real hardware.
 
 - **Installation.** The guided setup covers the disk, keyboard, account and network. The installed system keeps files and settings on its AFS 3 (AureaFS) volume. See [docs/INSTALL_DISK.md](docs/INSTALL_DISK.md).
 - **Updates over the network.** The system checks an update against a signed list, writes it to the spare start partition and tries the new build once. If it fails to start, the system returns to the previous build. An update can also replace programs and runtime files on the system volume.
