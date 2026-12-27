@@ -58,3 +58,5 @@ The other known faults are in [LIMITATIONS.md](LIMITATIONS.md).
 ## Version numbers
 
 I write versions as `major.minor.update (build N)`. The build number rises with every build and is never used twice. The update number rises with every update I publish on the update server, and the minor number with every new installation image. Builds up to and including 3236 still display the old spelling with a leading zero in the minor number. I write it as 0.2.9.
+
+The system information also shows the kind of build: `Build type: Development, State: Release`. Working builds and the updates from the update server are `Development`. An image published for download is a numbered preview. The 0.3 image will be Preview 3.

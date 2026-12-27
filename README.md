@@ -29,7 +29,7 @@ Diagnostics are off unless switched on. They contain hardware and system data on
 
 ## Run Aurea OS
 
-The Milestone 2 installation image is not attached yet. The first installation image for download will be version 0.3. I will attach it with its checksums and the third-party source archive once the exact files have passed an installation test.
+The Milestone 2 installation image is not attached yet. The first installation image for download will be version 0.3. It is the third image I publish after Milestone 1 and Milestone 1.1, so it carries the name Preview 3; every later image for download counts one up. I will attach it with its checksums and the third-party source archive once the exact files have passed an installation test.
 
 Until then the only image for download is the live image from the [Milestone 1.1 release](../../releases/tag/milestone-1.1): `AureaOS-Milestone1.1-build02450.img`, `AureaOS-Milestone1.1-tools.zip` and `SHA256SUMS.txt`. The following instructions apply to that image only.
 
