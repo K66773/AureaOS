@@ -1,8 +1,8 @@
 # Updating an installed system
 
-This page describes updates to an installed Aurea OS system as of version 0.2.10 (development build 3239). I tested earlier updates in QEMU and on my ASUS X555LA. The installation image for download will follow as version 0.3. See [INSTALL_DISK.md](INSTALL_DISK.md) for the disk layout.
+This page describes updates to an installed Aurea OS system as of version 0.2.11 (development build 3243). I tested earlier updates in QEMU and on my ASUS X555LA. The installation image for download will follow as version 0.3. See [INSTALL_DISK.md](INSTALL_DISK.md) for the disk layout.
 
-In QEMU with KVM I installed 0.2.10 on an empty disk without a preset account. I also updated from 0.2.8 offline with the stick in 30 seconds, keeping my account, and from 0.2.9 over the network in 214 seconds. The first start after an update checks the whole system volume before sign-in. I have yet to run 0.2.10 on real hardware.
+In QEMU with KVM I updated from 0.2.10 to 0.2.11 from the stick and over the network. The stick update kept my account. Downloading, checking and installing 117 MB took 134 seconds over the network. The first start checked only what the update changed, which took 0.8 to 2.3 seconds. I have yet to run 0.2.11 on real hardware.
 
 ## Over the network
 
