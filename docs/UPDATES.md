@@ -1,8 +1,8 @@
 # Updating an installed system
 
-This page describes updates to an installed Aurea OS system as of version 0.2.16 (development build 3258). I tested earlier updates in QEMU and on my ASUS X555LA. The installation image for download will follow as version 0.3. See [INSTALL_DISK.md](INSTALL_DISK.md) for the disk layout.
+This page describes updates to an installed Aurea OS system as of version 0.2.17 (development build 3263). I tested earlier updates in QEMU and on my ASUS X555LA. The installation image for download will follow as version 0.3. See [INSTALL_DISK.md](INSTALL_DISK.md) for the disk layout.
 
-I tested the update from 0.2.15 to 0.2.16 in QEMU with KVM. With four cores it took 20 seconds from the stick and 328 over the network. With one core it took 55 and 503 seconds respectively. The 296 MB network update rewrote 84 system files and kept 48. None were missing. The system started after a power cut. I signed in on the first attempt each time and checked all five taskbar cards. I haven't confirmed either version on my laptops yet.
+I tested the update from 0.2.16 to 0.2.17 in QEMU with KVM, from a stick and over the network, each with one and four cores. All four installations started again after a power cut. The network update replaced 85 files and kept 48. No files were missing. In a separate test starting from 0.2.15, the first download finished but Crown reported a busy volume. The machine restarted on 0.2.15. A second run with the same update reached 0.2.17. I haven't tested 0.2.17 on either laptop.
 
 ## Over the network
 
