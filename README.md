@@ -32,23 +32,24 @@ Diagnostics are off unless switched on. They contain hardware and system data on
 
 ## Run Aurea OS
 
-The Milestone 2 installation image is not attached yet. The first installation image for download will be Preview 2.1. Preview 3 is reserved for the build in which a hardware graphics driver takes over the display. I will attach it with its checksums and the third-party source archive once the exact files have passed an installation test.
+**Preview 2.1** is the first installation image for download: version 0.2.18 (build 3306), on the [Preview 2.1 release page](../../releases/tag/preview-2.1) with its checksums, the licence notices and the third-party source archive. It starts from a USB stick or in a virtual machine, has no preset account and contains no Windows. I installed it from exactly these files in QEMU with KVM and started the disk three times, the last time after cutting the power. Build 3306 has not been started on a physical machine. The release page has the QEMU command, how to write a stick and the known faults. Preview 3 is reserved for the build in which a hardware graphics driver takes over the display.
 
-Until then the only image for download is the live image from the [Milestone 1.1 release](../../releases/tag/milestone-1.1): `AureaOS-Milestone1.1-build02450.img`, `AureaOS-Milestone1.1-tools.zip` and `SHA256SUMS.txt`. The following instructions apply to that image only.
+The older live image from the [Milestone 1.1 release](../../releases/tag/milestone-1.1) is still there: `AureaOS-Milestone1.1-build02450.img`, `AureaOS-Milestone1.1-tools.zip` and `SHA256SUMS.txt`. The following instructions apply to that image only.
 
 **In QEMU (recommended).** Install QEMU for Windows, put the image and checksums next to the extracted tools and run `Aurea Live VM.cmd`. Log in as `aura` with password `root`. The 1.1 launcher starts a `q35` machine with an Intel IOMMU and an `e1000` card, which is what lets Linux drive the card. Linux hosts and details are in [docs/INSTALL_QEMU.md](docs/INSTALL_QEMU.md).
 
 **On Intel hardware.** Write the image to a USB drive with `Aurea Live boot.cmd`, disable Secure Boot, enable Intel Virtualization Technology and boot the drive in UEFI mode. See [docs/HARDWARE_BOOT.md](docs/HARDWARE_BOOT.md). Build 02450 itself has not been tested on hardware.
 
-The installed system creates your own account during the guided setup. There will be no preset account in the Preview 2.1 image.
+The installed system creates your own account during the guided setup. The Preview 2.1 image has no preset account.
 
 ## Where I have tested it
 
 | Environment | Build | Result |
 |---|---|---|
+| QEMU/KVM on Linux | Preview 2.1 (build 3306) | Installation from the published image, three starts from the disk (one after a power cut), Start and the taskbar cards, network, one Linux program in the Shell |
 | QEMU | Milestone 2 development builds | Installed system, network and stick updates, program and runtime file updates, recovery partition refresh, damaged download retry |
 | ASUS X555LA | Milestone 2 development builds through 3236 | Installed system, network and stick updates, program and runtime file updates, Atheros wireless through Linux, native sound and touchpad, Windows and Linux programs |
-| HP EliteBook 840 G8 | Earlier builds through 02412 in Milestone 1 | Desktop and Linux guest with Bash on VMX. Installation of the current build is still to be tested. |
+| HP EliteBook 840 G8 | 0.2.18 (build 3304), by update | Update over wireless, universal graphics driver switched on and confirmed (35 to 50 frames per second in `display measure`, no comparison with the basic driver yet). Later in the session the processor dropped to 400 MHz, a tenth of its clock, and stayed there across a restart; reports of earlier builds show the same state and I do not know the cause yet. The Intel wireless card lost its connection after about eleven minutes and needed a manual reconnect. Chrome for Linux played a video with crackling sound. |
 | QEMU/WHPX on Windows (1.1 launcher) | 02450 | Desktop, Linux and Bash on SoftCPU, `e1000` driven by Linux with an Intel IOMMU |
 | QEMU/KVM on Linux, nested VMX | 02450 | Desktop, Linux and Bash on VMX, `e1000` driven by Linux with an Intel IOMMU |
 | AMD processors | | Not tested |
@@ -79,8 +80,9 @@ In the Milestone 1.1 image, Linux starts automatically during boot. In the Aura 
 
 ## Next
 
-- Install the current system on my HP EliteBook 840 G8 and test its Intel wireless card through the Linux driver domain.
-- Prepare and test the installation image for download. It must come without a preset account or the programs I imported for testing.
+- 0.2.19: a clearer confirmation for the graphics driver, the wireless reconnect on the HP, error messages that name their cause, and the faults listed on the Preview 2.1 release page.
+- Start Preview 2.1 from a real stick on both laptops.
+- A hardware graphics driver. That build will be Preview 3.
 
 ## Runtime licences
 

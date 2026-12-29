@@ -2,7 +2,7 @@
 
 This page describes the installed system as of version 0.2.9 (development build 3236). I have installed and updated the system on my ASUS X555LA and in QEMU. The HP EliteBook 840 G8 has run earlier builds only.
 
-The installation image for download will be Preview 2.1. It does not exist yet. I will attach the image, its checksums, the instructions for writing it to a stick and the third-party source archive once the exact files have passed an installation test. The Milestone 1.1 live image available today has its own instructions in [INSTALL_QEMU.md](INSTALL_QEMU.md) and [HARDWARE_BOOT.md](HARDWARE_BOOT.md).
+The installation image for download is **Preview 2.1** (version 0.2.18, build 3306), on the [Preview 2.1 release page](../../../releases/tag/preview-2.1) with its checksums, the licence notices and the third-party source archive. I installed it from exactly those files in QEMU with KVM: the installation took 111 seconds, and the disk started three times, the last time after cutting the power. Build 3306 has not been started on a physical machine. The release page has the QEMU command and how to write a stick. The Milestone 1.1 live image has its own instructions in [INSTALL_QEMU.md](INSTALL_QEMU.md) and [HARDWARE_BOOT.md](HARDWARE_BOOT.md).
 
 ## Disk layout
 
@@ -37,6 +37,6 @@ If the new build from a stick update does not reach the login screen, the previo
 
 ## Guided setup
 
-The guided setup covers the disk, the keyboard, your account and the network. You create your own account there. The Preview 2.1 image will come without a preset account; the stick I use today still signs in with a development account before it shows the three choices.
+The guided setup covers the disk, the keyboard, your account and the network. You create your own account there. The Preview 2.1 image has no preset account: it shows the three choices without a sign-in, and the first sign-in is with the account you created.
 
 The known faults and missing features are in [LIMITATIONS.md](LIMITATIONS.md).

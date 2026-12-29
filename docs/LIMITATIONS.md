@@ -2,6 +2,24 @@
 
 **Aurea OS is an experimental developer preview. It is not suitable for daily use.**
 
+## Preview 2.1 (version 0.2.18, build 3306)
+
+Preview 2.1 is the installation image for download. I checked it in QEMU with KVM on four cores. Build 3306 has not been started on a physical machine; what I saw on my laptops was build 3304, the same version with a differently built driver kernel.
+
+| Fault | Effect |
+|---|---|
+| Graphics driver trial | `display driver use universal` asks for a confirmation with F5 within 20 seconds and shows no countdown. On laptops F5 may need the Fn key. The picture does not visibly change. After three trials without confirmation the driver is locked until `display driver use basic`. |
+| Device page | Settings still shows "Basic display" while the universal driver is active. |
+| Disk that answers too late | If a disk does not answer for about 30 seconds, drive C: stays read-only until the next restart, without a message. A running update then ends with "permission was not granted". |
+| Shutdown | Can be refused with "busy" shortly after the start, while the volume is being checked. |
+| Wireless on the HP EliteBook 840 G8 | The Intel card lost its carrier after about eleven minutes and did not reconnect by itself. Disconnecting and connecting again in Settings, or a restart, brings it back. The cause of the drop is not known. |
+| Chrome for Linux on the HP | Sound crackles and video stutters. |
+| Clock card | Shows the date in German in an otherwise English system. |
+| Processor clock on the HP EliteBook 840 G8 | At times the processor runs at 400 MHz instead of about 3,900, and everything stays slow, also across a restart. The system does not report it. Seen with several builds since 0.2.11; cause unknown. |
+| Desktop pauses | The desktop stops for 0.3 to 0.4 seconds now and then while the program list waits for the file system. New in 0.2.18. |
+
+Not tested with this image: one core, a real USB stick, QEMU on Windows, AMD processors.
+
 ## Milestone 2
 
 This is the state I reached on 27 December 2026 with version 0.2.9 (development build 3236). I have installed and updated the system on my ASUS X555LA. The HP EliteBook 840 G8 has run earlier builds only. Everything else was checked in QEMU.
