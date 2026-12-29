@@ -1,6 +1,6 @@
 # Introducing Aurea OS
 
-Aurea OS is a 64-bit operating system I am building from scratch. It has its own UEFI boot loader and its own kernel, Zero Core, with a scheduler, memory management, a desktop (Horizon) and a command environment (Aura). It is not a Linux distribution. Linux appears in two roles, both started and controlled by Zero Core: as a driver domain for devices Aurea has no driver of its own for, and as the runtime for Linux programs. Windows programs run in a runtime of their own.
+Aurea OS is a 64-bit operating system I am building from scratch. It has its own UEFI boot loader and its own kernel, Zero Core, with a scheduler, memory management, a desktop (Horizon) and a command environment (Shell). It is not a Linux distribution. Linux appears in two roles, both started and controlled by Zero Core: as a driver domain for devices Aurea has no driver of its own for, and as the runtime for Linux programs. Windows programs run in a runtime of their own.
 
 I develop Aurea alone. I use AI-assisted tools throughout; the architecture and the decisions are mine.
 
