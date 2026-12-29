@@ -2,7 +2,7 @@
 
 Aurea OS is a 64-bit operating system I am building from scratch. It has its own boot loader, its own kernel (Zero Core), its own file system (AureaFS), a desktop (Horizon) and a Shell. It is not a Linux distribution. A Linux kernel runs inside it for two jobs: it drives devices Aurea OS has no driver for, and it runs Linux programs.
 
-I develop Aurea OS alone. I use AI-assisted tools throughout; the architecture and the decisions are mine.
+I develop Aurea OS alone. I use AI tools the architecture and the decisions are mine.
 
 ## Current release: Preview 2.1
 
