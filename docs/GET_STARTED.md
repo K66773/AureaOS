@@ -2,7 +2,7 @@
 
 Preview 2.1 is version 0.2.18, build 3306. This page takes you from the download to the desktop.
 
-What I have checked: the installation in QEMU with KVM on Linux, from the published file. What I have not checked with this build: a real USB stick, a real computer, QEMU on Windows. Those parts of this page are marked.
+What I have checked: the installation in QEMU on Linux (with KVM) and on Windows, from the published file. What I have not checked with this build: a real USB stick and a real computer. That part of this page is marked.
 
 Do not install it on a computer whose data you need. Installing erases the disk you choose.
 
@@ -37,7 +37,7 @@ Unpack the zip. It contains one file, `AureaOS-Preview-2.1-build03306.img` (3.6 
 |---|---|
 | [Virtual machine on Linux](#3-virtual-machine-on-linux-qemu-with-kvm) | Checked |
 | [USB stick on a computer](#4-usb-stick-on-a-computer) | Not checked with this build |
-| QEMU on Windows | Not checked. A launcher is in work. |
+| [Virtual machine on Windows](#3b-virtual-machine-on-windows-qemu) | Checked |
 
 ## 3. Virtual machine on Linux (QEMU with KVM)
 
@@ -87,6 +87,18 @@ The window shows the first screen of [step 5](#5-install). Install to the 16 GB 
 
 For every later start, run the second block without the two lines that contain `usbdisk`, and add `,bootindex=1` right after `bus=sata.0`.
 
+## 3b. Virtual machine on Windows (QEMU)
+
+I used QEMU 11 on Windows 11.
+
+1. Install [QEMU for Windows](https://www.qemu.org/download/#windows).
+2. Download the three files in [`tools/preview-2.1`](../tools/preview-2.1) into one folder. Put the zip and `SHA256SUMS.txt` next to them.
+3. Run `Start in QEMU.cmd`. It checks the image, creates an empty 16 GB disk in the folder `aurea-vm` and starts the installer.
+4. Install as in [step 5](#5-install). At "AureaOS is installed", close the QEMU window.
+5. Open a Command Prompt in the folder and run `"Start in QEMU.cmd" -Installed`. The system starts from the virtual disk.
+
+I did not start Linux programs in this configuration.
+
 ## 4. USB stick on a computer
 
 I have not written this image to a real stick or started it on a real computer yet. The steps are the ones I use for my own builds.
@@ -116,21 +128,23 @@ You need:
 
 ## 5. Install
 
-The image starts without a sign-in and shows "Welcome to AureaOS" with three choices:
+The image starts without a sign-in and shows "Welcome to AureaOS":
 
 | Choice | What it does |
 |---|---|
-| Update AureaOS on this computer | Brings an installed Aurea OS to this build. Account, files and settings stay. |
 | Install AureaOS | Installs on a disk in this computer. |
 | Try AureaOS without installing | Runs from the stick. |
+| Shut down | Switches the computer off. |
+
+If the computer already has Aurea OS on a disk, a fourth choice appears first: **Update AureaOS on this computer**. It brings the installed system to this build and keeps account, files and settings.
 
 To install:
 
 1. Choose **Install AureaOS**.
-2. **Choose a disk.** Everything on that disk will be erased. Other disks are not changed.
-3. Confirm with **Erase and install**. Until this point nothing has been written.
-4. Wait. In my virtual machine it took 111 seconds. The installer reads back what it wrote.
-5. At "AureaOS is installed", remove the stick and choose **Restart now**.
+2. **Choose a disk** and press Continue. The stick itself is listed under "Cannot be used".
+3. **Erase this disk?** Confirm with **Erase and install**. Nothing is written before this. Everything on that disk is erased; other disks are not changed.
+4. Wait. In my virtual machines it took about two minutes. The installer reads back what it wrote.
+5. At "AureaOS is installed", remove the stick and choose **Restart now**. In QEMU, close the window instead and start again without the installer image.
 
 If the installation stops, the screen says what happened and what you can do. A disk that was already erased then holds no usable system; start the installation again.
 
@@ -138,22 +152,31 @@ If the installation stops, the screen says what happened and what you can do. A 
 
 The first start from the disk asks a few questions:
 
-1. **Keyboard**: layout and time zone. There is a field to test your keys.
-2. **Account**: a name and a password. This account can change system settings. There is no preset account and no default password.
-3. **Network**: a cable is found by itself; for Wi-Fi, pick your network and enter its password.
+1. **Keyboard**: German or English (US), a field to test your keys, time zone and display scale.
+2. **Account**: a name and a password of at least 6 characters. This account can change system settings. There is no preset account and no default password.
+3. **Network**: a cable is found by itself and the page is skipped. For Wi-Fi, pick your network and enter its password.
+4. **Finish**: check your choices. Sending diagnostics is off; you can switch it on here.
 
-Then sign in with the account you created. The desktop opens.
+**Go to the desktop** signs you in with the new account.
 
 ## 7. First steps
 
-- **Start** is at the left of the taskbar. Quick Settings, network, sound and the clock are at the right.
-- **Shell** opens the command window. `help` lists the commands. `ver` shows version and build.
-- **Administrator rights**: the Shell has none at first. `get su` asks for your password and gives the Shell administrator rights until you close it, type `auth drop` or leave it idle for 15 minutes. `-su` before a command does it for that one command.
-- **Updates**: Settings, or `crown system` in a Shell with administrator rights.
-- **Linux programs**: `linux-app /bin/uname -a` runs a program of the Linux runtime in the Shell. The system has an installer for `.deb` packages and AppImages; [PROGRAMS.md](PROGRAMS.md) lists what I tried.
-- **Graphics driver**: `display driver status` shows the active one. `display driver use universal` starts a trial that you confirm with F5 (on laptops often Fn+F5) within 20 seconds. `display driver use basic` returns to the firmware display.
-- **Diagnostics** are off. `diagnostics on` switches them on, `diagnostics status` shows the state.
-- **Shut down** from Start.
+- **Start** is at the left of the taskbar. Network, sound and the clock are at the right.
+- **Shell** is on the desktop and in the taskbar. `help` lists the commands. `ver` shows version and build.
+- **Administrator rights**: the Shell has none at first. `get su` asks for your password. The prompt then shows `(su)`. The rights end with `get user` or after 15 idle minutes.
+- **Scripts**: the Shell has variables, conditions, loops, functions and pipelines, and runs `.script` files. A first one:
+
+  ```text
+  file write "hello.script" 'for $x in $args { echo $x }'
+  script "hello.script" -- one two
+  ```
+
+  `ps | sort pid | first 2 | select pid,name | json` shows a pipeline. A script cannot give itself administrator rights. A full guide to the language is in work.
+- **Updates**: `update status` shows the installed build, `update check` looks for a new one.
+- **Linux programs**: `linux-app /bin/uname -a` runs a program of the Linux runtime in the Shell. I ran it in QEMU with KVM. [PROGRAMS.md](PROGRAMS.md) lists what I tried.
+- **Graphics driver**: `display driver status` shows the active one.
+- **Diagnostics**: `diagnostics status` shows whether they are on.
+- **Shut down** from Start, or `shutdown` in the Shell. It asks before it does it.
 
 ## 8. If something goes wrong
 

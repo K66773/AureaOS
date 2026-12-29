@@ -15,13 +15,14 @@ I develop Aurea OS alone. I use AI tools the architecture and the decisions are 
 
 Preview 2.1 is an installation image. It starts in a virtual machine or from a USB stick, installs Aurea OS on a disk and asks you to create your own account. It is a preview: do not use it for daily work or on a computer whose data you need.
 
-I installed it from the published file in QEMU with KVM. I have not started this build on a real computer yet.
+I installed it from the published file in QEMU, on Linux and on Windows. I have not started this build on a real computer yet.
 
 ## What is in it
 
 - Installation on a disk, with a guided setup for keyboard, account and network.
 - Signed updates over the network. A build that fails to start is replaced by the previous one.
 - The Horizon desktop with Explorer, Settings, Task Manager, Device Manager, Notepad, Calendar, Gallery, Player and the Shell.
+- A Shell with a script language: variables, conditions, loops, functions, pipelines and `.script` files.
 - A Linux driver domain for devices without a driver of their own, such as wireless cards.
 - A Linux runtime for unmodified Linux programs, with an installer for `.deb` packages and AppImages. Not every package works.
 - Crown, the package installer for native programs.
@@ -38,6 +39,7 @@ I installed it from the published file in QEMU with KVM. I have not started this
 | Environment | Build | Result |
 |---|---|---|
 | QEMU with KVM on Linux | Preview 2.1 (3306) | Installed from the published image. Three starts from the disk, one after a power cut. Desktop, network, one Linux program. |
+| QEMU on Windows 11 | Preview 2.1 (3306) | Installed with the launcher in `tools/preview-2.1`. First start, account, desktop, Shell scripts. No Linux programs. |
 | HP EliteBook 840 G8 | 0.2.18 (3304), by update | Runs. Universal graphics driver confirmed. Open faults: the processor at times drops to a tenth of its clock, the wireless card lost its connection once, sound crackles in Chrome. |
 | ASUS X555LA | 0.2.17 (3263), by updates since 0.2.8 | Installed system, updates over the network and from a stick, wireless through Linux, sound, touchpad. |
 | AMD processors | | Not tested |

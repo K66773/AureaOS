@@ -1,5 +1,7 @@
 # Tools
 
+The tools for the current release, Preview 2.1, are in [`preview-2.1`](preview-2.1). The files in this folder belong to the Milestone 1.1 live image.
+
 | File | Purpose |
 |---|---|
 | `Aurea Live VM.cmd` | Starts the Aurea OS image in QEMU on Windows. See [docs/INSTALL_QEMU.md](../docs/INSTALL_QEMU.md). |
