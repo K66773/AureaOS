@@ -2,7 +2,7 @@
 
 This page describes the installed system as of version 0.2.9 (development build 3236). I have installed and updated the system on my ASUS X555LA and in QEMU. The HP EliteBook 840 G8 has run earlier builds only.
 
-The installation image for download will be version 0.3. It does not exist yet. I will attach the image, its checksums, the instructions for writing it to a stick and the third-party source archive once the exact files have passed an installation test. The Milestone 1.1 live image available today has its own instructions in [INSTALL_QEMU.md](INSTALL_QEMU.md) and [HARDWARE_BOOT.md](HARDWARE_BOOT.md).
+The installation image for download will be Preview 2.1. It does not exist yet. I will attach the image, its checksums, the instructions for writing it to a stick and the third-party source archive once the exact files have passed an installation test. The Milestone 1.1 live image available today has its own instructions in [INSTALL_QEMU.md](INSTALL_QEMU.md) and [HARDWARE_BOOT.md](HARDWARE_BOOT.md).
 
 ## Disk layout
 
@@ -15,7 +15,9 @@ The installed system has these partitions on its disk.
 | Start B | 480 MiB | The other build. One of the two runs, the other is the way back or the target of the next update. |
 | Recovery | 480 MiB | The build that was replaced at the last update, started when neither start partition can be used |
 | Log | 512 MiB | Boot and system logs, readable from another computer |
-| System volume | the rest | AFS 3 (AureaFS): accounts, files, settings, programs and runtimes |
+| System volume | the rest | AureaFS V2. Holds accounts, files, settings, programs and runtimes. |
+
+AureaFS V3 is still in testing. Since 0.2.18 the system can read V3 volumes. Updating keeps the existing volume format.
 
 An update writes to the spare start partition and leaves the running build in place. See [UPDATES.md](UPDATES.md).
 
@@ -35,6 +37,6 @@ If the new build from a stick update does not reach the login screen, the previo
 
 ## Guided setup
 
-The guided setup covers the disk, the keyboard, your account and the network. You create your own account there. The 0.3 image will come without a preset account; the stick I use today still signs in with a development account before it shows the three choices.
+The guided setup covers the disk, the keyboard, your account and the network. You create your own account there. The Preview 2.1 image will come without a preset account; the stick I use today still signs in with a development account before it shows the three choices.
 
 The known faults and missing features are in [LIMITATIONS.md](LIMITATIONS.md).

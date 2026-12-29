@@ -1,8 +1,8 @@
 # Updating an installed system
 
-This page describes updates to an installed Aurea OS system as of version 0.2.17 (development build 3263). I tested earlier updates in QEMU and on my ASUS X555LA. The installation image for download will follow as version 0.3. See [INSTALL_DISK.md](INSTALL_DISK.md) for the disk layout.
+This page describes updates to an installed Aurea OS system as of version 0.2.18 (development build 3304). I tested earlier updates in QEMU and on my ASUS X555LA. The installation image for download will follow as Preview 2.1. See [INSTALL_DISK.md](INSTALL_DISK.md) for the disk layout.
 
-I tested the update from 0.2.16 to 0.2.17 in QEMU with KVM, from a stick and over the network, each with one and four cores. All four installations started again after a power cut. The network update replaced 85 files and kept 48. No files were missing. In a separate test starting from 0.2.15, the first download finished but Crown reported a busy volume. The machine restarted on 0.2.15. A second run with the same update reached 0.2.17. I haven't tested 0.2.17 on either laptop.
+I tested the update from 0.2.17 to 0.2.18 in QEMU with KVM, over the network with four cores, on two disks. One was freshly installed with 0.2.17. The other was installed with 0.2.15 and had reached 0.2.17 through an update, like my laptops. Both started build 3304 with its driver domain and started again after a power cut. The update replaced 9 files and kept 127. No files were missing. The first build for this version, 3303, passed on the fresh disk and failed on the updated one: the driver domain refused its new files and the system would have come up without Wi-Fi. I did not publish it. I haven't tested 0.2.18 with one core, from a stick or on either laptop.
 
 ## Over the network
 
@@ -61,4 +61,4 @@ The other known faults are in [LIMITATIONS.md](LIMITATIONS.md).
 
 I write versions as `major.minor.update (build N)`. The build number rises with every build and is never used twice. The update number rises with every update I publish on the update server, and the minor number with every new installation image. Builds up to and including 3236 still display the old spelling with a leading zero in the minor number. I write it as 0.2.9.
 
-The system information also shows the kind of build: `Build type: Development, State: Release`. Working builds and the updates from the update server are `Development`. An image published for download is a numbered preview. The 0.3 image will be Preview 3.
+The system information also shows the kind of build: `Build type: Development, State: Release`. Working builds and the updates from the update server are `Development`. An image published for download is a numbered preview. The next one will be Preview 2.1. Preview 3 is reserved for the build with a hardware graphics driver.

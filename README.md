@@ -6,11 +6,12 @@ I develop Aurea alone. I use AI-assisted tools throughout; the architecture and 
 
 ## Milestone 2 — Installation and updates
 
-Milestone 1.1 was a live image for QEMU. The system now installs to a disk, starts from it and updates itself over the network. This is the state I reached on 28 December 2026 with version 0.2.17 (development build 3263).
+Milestone 1.1 was a live image for QEMU. The system now installs to a disk, starts from it and updates itself over the network. This is the state I reached on 29 December 2026 with version 0.2.18 (development build 3304).
 
-I tested the update from 0.2.16 to 0.2.17 in QEMU with KVM, from a stick and over the network, each with one and four cores. All four installations started again after a power cut. The network update replaced 85 files and kept 48. No files were missing. In a separate test starting from 0.2.15, the first download finished but Crown reported a busy volume. The machine restarted on 0.2.15. A second run with the same update reached 0.2.17. I haven't tested 0.2.17 on either laptop.
+I tested the update from 0.2.17 to 0.2.18 in QEMU with KVM, over the network with four cores, on two disks. One was freshly installed with 0.2.17. The other was installed with 0.2.15 and had reached 0.2.17 through an update, like my laptops. Both started build 3304 with its driver domain and started again after a power cut. The update replaced 9 files and kept 127. No files were missing. The first build for this version, 3303, passed on the fresh disk and failed on the updated one: the driver domain refused its new files and the system would have come up without Wi-Fi. I did not publish it. I haven't tested 0.2.18 with one core, from a stick or on either laptop.
 
-- **Installation.** The guided setup covers the disk, keyboard, account and network. The installed system keeps files and settings on its AFS 3 (AureaFS) volume. See [docs/INSTALL_DISK.md](docs/INSTALL_DISK.md).
+- **Installation.** The guided setup covers the disk, keyboard, account and network. In 0.2.17, AureaFS V2 stores your files and settings on the system volume. See [docs/INSTALL_DISK.md](docs/INSTALL_DISK.md).
+- **A graphics driver to try.** 0.2.18 contains a universal graphics driver that stays off until I switch it on from an administrator shell with `display driver use universal`. If nobody confirms within 20 seconds, the system returns to the firmware display. In QEMU, in a working build from the day before, it was slower than the firmware display (43.8 against 59.0 frames per second, one run). I have not seen it on hardware.
 - **Updates over the network.** The system checks an update against a signed list, writes it to the spare start partition and tries the new build once. If it fails to start, the system returns to the previous build. An update can also replace programs and runtime files on the system volume.
 - **Updates from a stick.** I can bring an installed system to a newer build without a network and keep the account, files and settings. I used this on my ASUS X555LA to reach 0.2.8, then updated to 0.2.9 over the network. See [docs/UPDATES.md](docs/UPDATES.md).
 - **Windows and Linux programs.** Unmodified programs run in their respective runtimes. On the ASUS laptop I ran 7-Zip, the Windows command prompt and the Visual C++ redistributable setup, with their windows on the Horizon desktop. Chrome for Linux has started there too. The Windows runtime needs a Windows installation medium from Microsoft. No image I publish contains Windows or any part of it. Preparing the runtime from an ISO you download or supply yourself is not in the system yet, so the download image will come without Windows programs.
@@ -31,7 +32,7 @@ Diagnostics are off unless switched on. They contain hardware and system data on
 
 ## Run Aurea OS
 
-The Milestone 2 installation image is not attached yet. The first installation image for download will be version 0.3. It is the third image I publish after Milestone 1 and Milestone 1.1, so it carries the name Preview 3; every later image for download counts one up. I will attach it with its checksums and the third-party source archive once the exact files have passed an installation test.
+The Milestone 2 installation image is not attached yet. The first installation image for download will be Preview 2.1. Preview 3 is reserved for the build in which a hardware graphics driver takes over the display. I will attach it with its checksums and the third-party source archive once the exact files have passed an installation test.
 
 Until then the only image for download is the live image from the [Milestone 1.1 release](../../releases/tag/milestone-1.1): `AureaOS-Milestone1.1-build02450.img`, `AureaOS-Milestone1.1-tools.zip` and `SHA256SUMS.txt`. The following instructions apply to that image only.
 
@@ -39,7 +40,7 @@ Until then the only image for download is the live image from the [Milestone 1.1
 
 **On Intel hardware.** Write the image to a USB drive with `Aurea Live boot.cmd`, disable Secure Boot, enable Intel Virtualization Technology and boot the drive in UEFI mode. See [docs/HARDWARE_BOOT.md](docs/HARDWARE_BOOT.md). Build 02450 itself has not been tested on hardware.
 
-The installed system creates your own account during the guided setup. There will be no preset account in the 0.3 image.
+The installed system creates your own account during the guided setup. There will be no preset account in the Preview 2.1 image.
 
 ## Where I have tested it
 

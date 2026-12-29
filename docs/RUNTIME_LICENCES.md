@@ -16,4 +16,4 @@ The development build uses separate Linux environments for device drivers, file 
 
 The kernels use Linux 6.18.49. The [Linux kernel licensing rules](https://docs.kernel.org/process/license-rules.html) describe GPL-2.0-only and the Linux syscall exception. A source package for a build needs to match its configurations, patches, modules and build scripts. The driver domain includes firmware with separate redistribution terms. The application runtime also includes Ubuntu packages with their own copyright and licence notices.
 
-The [third-party notices for Milestone 1.1](../THIRD_PARTY_NOTICES.md) describe that image. Its source archive is specific to that release. Preview 3 has not been released. I am checking its component inventory, notices, source code and relinking materials against the binaries before publication.
+The [third-party notices for Milestone 1.1](../THIRD_PARTY_NOTICES.md) describe that image. Its source archive is specific to that release. Preview 2.1 has not been released. I am checking its component inventory, notices, source code and relinking materials against the binaries before publication.
