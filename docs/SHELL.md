@@ -4,7 +4,9 @@ This guide describes the Shell in Aurea OS 0.2.18 (Preview 2.1, build 3306).
 
 What I checked: I ran the learning steps and the example scripts below in an installed Preview 2.1 in QEMU, 51 inputs in all, and compared each output. The command tables at the end come from the command register of the same build. I have not run every command in them.
 
-Not in this guide yet, because I have not seen them work to the end: passing data through a Linux program from a script (my run ended in a timeout), and the `-su` examples.
+Known fault in 0.2.18: `run --runtime linux` and `jobs start linux` do not work. A script that uses them waits until its time limit and ends with `timeout`. `linux-app` in the terminal is not affected. The fix is planned for the next update.
+
+Not in this guide yet, because I have not seen them work to the end: the `-su` examples.
 
 [Learn it in ten minutes](#learn-it-in-ten-minutes) · [Syntax](#syntax) · [Examples](#examples) · [Commands](#commands)
 
@@ -402,6 +404,8 @@ The Shell handles these forms separately from the command list. Pipeline stages 
 
 Use the job number printed at startup. A background program may stall when its output buffer fills. Bringing it to the foreground drains its output.
 
+In 0.2.18 `jobs start linux` does not work; see the note at the top.
+
 Keep `cpu watch` outside pipelines. It writes samples directly. Supply both `--interval` and `--count`. Add `--jsonl` for one JSON record per sample.
 
 ### Shell
@@ -465,7 +469,7 @@ For `file recycle`, choose `list`, `put <path>`, `restore <id> [destination-fold
 | `shell` | Open a new Shell window with its own session. Also `terminal`. | No |
 | `taskmgr` | Open Task Manager. | No |
 
-The published images contain no Windows runtime, so the `windows` forms have nothing to start there. For Linux use a guest path. For a short Windows executable name, set a Windows program directory with `runtime bin` first. A native program in a byte pipeline needs an executable file. Use Ctrl+] to leave an attached guest console.
+The published images contain no Windows runtime, so the `windows` forms have nothing to start there. In 0.2.18 `run --runtime linux` does not work; use `linux-app` in the terminal. For Linux use a guest path. For a short Windows executable name, set a Windows program directory with `runtime bin` first. A native program in a byte pipeline needs an executable file. Use Ctrl+] to leave an attached guest console.
 
 ### Processes
 
