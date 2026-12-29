@@ -171,7 +171,7 @@ The first start from the disk asks a few questions:
   script "hello.script" -- one two
   ```
 
-  `ps | sort pid | first 2 | select pid,name | json` shows a pipeline. A script cannot give itself administrator rights. A full guide to the language is in work.
+  `ps | sort pid | first 2 | select pid,name | json` shows a pipeline. A script cannot give itself administrator rights. [SHELL.md](SHELL.md) has the complete syntax, twelve example scripts and the commands.
 - **Updates**: `update status` shows the installed build, `update check` looks for a new one.
 - **Linux programs**: `linux-app /bin/uname -a` runs a program of the Linux runtime in the Shell. I ran it in QEMU with KVM. [PROGRAMS.md](PROGRAMS.md) lists what I tried.
 - **Graphics driver**: `display driver status` shows the active one.

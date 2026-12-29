@@ -22,7 +22,7 @@ I installed it from the published file in QEMU, on Linux and on Windows. I have 
 - Installation on a disk, with a guided setup for keyboard, account and network.
 - Signed updates over the network. A build that fails to start is replaced by the previous one.
 - The Horizon desktop with Explorer, Settings, Task Manager, Device Manager, Notepad, Calendar, Gallery, Player and the Shell.
-- A Shell with a script language: variables, conditions, loops, functions, pipelines and `.script` files.
+- A Shell with a script language: variables, conditions, loops, functions, pipelines and `.script` files. [SHELL.md](docs/SHELL.md) is the guide.
 - A Linux driver domain for devices without a driver of their own, such as wireless cards.
 - A Linux runtime for unmodified Linux programs, with an installer for `.deb` packages and AppImages. Not every package works.
 - Crown, the package installer for native programs.
@@ -56,7 +56,8 @@ Start here:
 Reference:
 
 - [INSTALL_DISK.md](docs/INSTALL_DISK.md): disk layout of an installed system
-- [COMMANDS.md](docs/COMMANDS.md): Shell commands. Written for Milestone 1; a current guide to the Shell is in work.
+- [SHELL.md](docs/SHELL.md): the Shell in Preview 2.1. A table to learn it, the complete syntax, twelve example scripts, the commands.
+- [COMMANDS.md](docs/COMMANDS.md): Shell commands as they were in Milestone 1.
 - [SDK.md](docs/SDK.md) and [`sdk/`](sdk): writing native programs (MIT licence)
 - [ARCHITECTURE.md](docs/ARCHITECTURE.md), [LINUX_GUEST.md](docs/LINUX_GUEST.md), [SOFTCPU.md](docs/SOFTCPU.md)
 - [RUNTIME_LICENCES.md](docs/RUNTIME_LICENCES.md): Windows installation media and the licences of the Linux parts
