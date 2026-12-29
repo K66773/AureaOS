@@ -1,5 +1,7 @@
 # Running Aurea OS in QEMU
 
+> This page is for the live image of Milestone 1.1 (build 2450). For the current release, Preview 2.1, see [GET_STARTED.md](GET_STARTED.md).
+
 QEMU is the recommended way to run Aurea OS Milestone 1.1. This guide covers Windows and Linux hosts.
 
 - [Requirements](#requirements)

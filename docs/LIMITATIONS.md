@@ -20,7 +20,7 @@ Preview 2.1 is the installation image for download. I checked it in QEMU with KV
 
 Not tested with this image: one core, a real USB stick, QEMU on Windows, AMD processors.
 
-## Milestone 2
+## Earlier state: Milestone 2 (version 0.2.9)
 
 This is the state I reached on 27 December 2026 with version 0.2.9 (development build 3236). I have installed and updated the system on my ASUS X555LA. The HP EliteBook 840 G8 has run earlier builds only. Everything else was checked in QEMU.
 

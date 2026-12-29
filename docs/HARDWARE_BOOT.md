@@ -1,5 +1,7 @@
 # Booting Aurea OS on Intel hardware
 
+> This page is for the live image of Milestone 1.1 (build 2450). For the current release, Preview 2.1, see [GET_STARTED.md](GET_STARTED.md).
+
 This guide goes from an empty USB drive to a GNU Bash prompt running in Aurea's VMX Linux guest on a real Intel PC.
 
 Hardware boot is experimental. Everything below was tested on one machine:

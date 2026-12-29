@@ -1,6 +1,6 @@
 # Installing Aurea OS on a disk
 
-This page describes the installed system as of version 0.2.9 (development build 3236). I have installed and updated the system on my ASUS X555LA and in QEMU. The HP EliteBook 840 G8 has run earlier builds only.
+This page describes the disk layout and the choices of the installation medium. For the steps from download to desktop see [GET_STARTED.md](GET_STARTED.md).
 
 The installation image for download is **Preview 2.1** (version 0.2.18, build 3306), on the [Preview 2.1 release page](../../../releases/tag/preview-2.1) with its checksums, the licence notices and the third-party source archive. I installed it from exactly those files in QEMU with KVM: the installation took 111 seconds, and the disk started three times, the last time after cutting the power. Build 3306 has not been started on a physical machine. The release page has the QEMU command and how to write a stick. The Milestone 1.1 live image has its own instructions in [INSTALL_QEMU.md](INSTALL_QEMU.md) and [HARDWARE_BOOT.md](HARDWARE_BOOT.md).
 
