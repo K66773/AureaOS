@@ -4,7 +4,7 @@ I’m Roman. I’m building a desktop where I’d like to use native, Linux and 
 
 **Where’s the source?** I keep the kernel private. This repo has previews, documentation, tools and the SDK. I’m figuring out which parts I could open source.
 
-**Who wrote the code?** Claude and Codex wrote most of it. I decide how the system should work and test what happens on real machines.
+**Who wrote the code?** AI wrote most of it. I use a lot of different AI tools. I decide how the system should work and test what happens on real machines.
 
 **Preview 2.1 · 0.2.18 · build 3306**  
 [Download](https://github.com/K66773/AureaOS/releases/tag/preview-2.1) · [Install in QEMU](docs/GET_STARTED.md) · [Known issues](docs/LIMITATIONS.md)
