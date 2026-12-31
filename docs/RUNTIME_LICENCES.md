@@ -2,7 +2,7 @@
 
 ## Windows
 
-Aurea OS does not distribute Windows, a Windows installation image, an activation key or a prebuilt Windows runtime. The Windows tests described in the README used a separately prepared installation.
+Aurea OS does not distribute Windows, a Windows installation image, an activation key or a prebuilt Windows runtime. The Windows program tests listed in [PROGRAMS.md](PROGRAMS.md) used a separately prepared installation.
 
 Microsoft provides [Windows installation media](https://www.microsoft.com/software-download/windows11). Check the [terms for your edition and licence](https://www.microsoft.com/useterms/) before using Windows in a virtual machine. A download does not grant a licence. Check the rights for each instance you plan to run.
 
@@ -16,4 +16,4 @@ The development build uses separate Linux environments for device drivers, file 
 
 The kernels use Linux 6.18.49. The [Linux kernel licensing rules](https://docs.kernel.org/process/license-rules.html) describe GPL-2.0-only and the Linux syscall exception. A source package for a build needs to match its configurations, patches, modules and build scripts. The driver domain includes firmware with separate redistribution terms. The application runtime also includes Ubuntu packages with their own copyright and licence notices.
 
-The [third-party notices for Milestone 1.1](../THIRD_PARTY_NOTICES.md) describe that image. Its source archive is specific to that release. Preview 2.1 has not been released. I am checking its component inventory, notices, source code and relinking materials against the binaries before publication.
+The [third-party notices for Milestone 1.1](../THIRD_PARTY_NOTICES.md) describe that image. Its source archive is specific to that release. Preview 2.1 has its own two files on its [release page](https://github.com/K66773/AureaOS/releases/tag/preview-2.1): `THIRD_PARTY_NOTICES.txt` and `AureaOS-Preview-2.1-third-party-source.tar`. The notices name the points I could not prove.

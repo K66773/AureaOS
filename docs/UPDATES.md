@@ -1,6 +1,6 @@
 # Updating an installed system
 
-This page describes updates to an installed Aurea OS system as of version 0.2.18 (development build 3304). I tested earlier updates in QEMU and on my ASUS X555LA. The installation image for download will follow as Preview 2.1. See [INSTALL_DISK.md](INSTALL_DISK.md) for the disk layout.
+This page describes updates to an installed Aurea OS system as of version 0.2.18 (development build 3304). I tested earlier updates in QEMU and on my ASUS X555LA. The installation image for download is Preview 2.1, build 3306: the same version, a different build. See [INSTALL_DISK.md](INSTALL_DISK.md) for the disk layout.
 
 I tested the update from 0.2.17 to 0.2.18 in QEMU with KVM, over the network with four cores, on two disks. One was freshly installed with 0.2.17. The other was installed with 0.2.15 and had reached 0.2.17 through an update, like my laptops. Both started build 3304 with its driver domain and started again after a power cut. The update replaced 9 files and kept 127. No files were missing. The first build for this version, 3303, passed on the fresh disk and failed on the updated one: the driver domain refused its new files and the system would have come up without Wi-Fi. I did not publish it. I haven't tested 0.2.18 with one core, from a stick or on either laptop.
 
@@ -47,7 +47,7 @@ In build 3236 the spare start partition is emptied before the check. A damaged d
 
 On both the virtual machine and the laptop I updated from build 3211 to 3213. The laptop's start report named build 3213 as the running build and 3211 as the fallback. The laptop later took the stick update to 0.2.8 and the network update to 0.2.9.
 
-The HP EliteBook 840 G8 has only run earlier builds. I still have to install the current system on it.
+The HP EliteBook 840 G8 took the update to 0.2.18 (build 3304) over wireless on 29 December 2026 and started it.
 
 ## Known faults
 

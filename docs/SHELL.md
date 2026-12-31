@@ -2,9 +2,17 @@
 
 This guide describes the Shell in Aurea OS 0.2.18 (Preview 2.1, build 3306).
 
-What I checked: I ran the learning steps and the example scripts below in an installed Preview 2.1 in QEMU, 51 inputs in all, and compared each output. The command tables at the end come from the command register of the same build. I have not run every command in them.
+What I checked: I sent the learning steps and the example scripts below to an installed Preview 2.1 in QEMU, 52 inputs in all, and compared each output. 51 matched. The one that did not is the Linux program started from a script; see the next paragraph. The command tables at the end come from the command register of the same build. I have not run every command in them.
 
-Known fault in 0.2.18: `run --runtime linux` and `jobs start linux` do not work. A script that uses them waits until its time limit and ends with `timeout`. `linux-app` in the terminal is not affected. The fix is planned for the next update.
+Known fault in 0.2.18: `run --runtime linux` and `jobs start linux` do not work. A script that uses them waits until its time limit and ends with `timeout`. `linux-app` typed into the Shell window is not affected. The fix is planned for the next update.
+
+To run a Linux program in this build, type it into the Shell window:
+
+```text
+linux-app /bin/uname -a
+```
+
+Look for one line that identifies the Linux 6.18 guest, then the prompt. I ran this in QEMU with KVM on a Linux host. I have not run it on a Windows host.
 
 Not in this guide yet, because I have not seen them work to the end: the `-su` examples.
 
@@ -174,7 +182,7 @@ To check the change in a fresh window, type `get su` and approve. Look for `Admi
 - Use `-su` on one registered command or `auth run -- <command>` for a single approval. An elevated shell reuses its approval. A normal program launch does not inherit the shell's elevation. For an elevated native launch, use plain `run` with `-su` as its own statement.
 - An interactive script can pause for a standalone action. A pipe, redirect, chain or compound expression cannot pause for approval. `--non-interactive` suppresses prompts. It does not grant rights. Refused or expired one-time approval stops the run.
 - A script can check and drop rights. `auth elevate`, `get su`, `passwd`, `unlock` and `authlogin` are denied inside scripts. A script containing only `auth elevate` ends with status 3. Never add `-su` to the script invocation itself.
-- A non-interactive script cannot request account changes or start, stop or restart a service through a protected dialog. Use the terminal for interactive commands such as `linux-app`. In a script, choose the runtime explicitly with `run --runtime`.
+- A non-interactive script cannot request account changes or start, stop or restart a service through a protected dialog. Use the Shell window for interactive commands such as `linux-app`. In a script, choose the runtime explicitly with `run --runtime`. **In 0.2.18 `run --runtime linux` does not work: the script ends with `timeout`.**
 - A stop or restart plan records its target. Review with `plan show`. Give `plan confirm` separately at the terminal. `plan apply` checks the target again and still requires the action's rights. `plan discard` clears the plan.
 
 ### Limits
@@ -399,7 +407,7 @@ The Shell handles these forms separately from the command list. Pipeline stages 
 | --- | --- | --- |
 | `script [--non-interactive] [--progress] [--timeout duration] <file.script> [--] [args...]` | Run a file in its own variable scope. | Per action |
 | `describe <operation> --json` | Show a command or dotted operation's syntax, fields and errors. | No |
-| `jobs [list]`<br>`jobs start native\|linux\|windows -- <program> [args...]`<br>`jobs fg\|stop <id>` | Start a background program, collect it in the foreground or request a stop. | No |
+| `jobs [list]`<br>`jobs start native\|linux\|windows -- <program> [args...]`<br>`jobs fg\|stop <id>` | Start a background program, collect it in the foreground or request a stop. **`jobs start linux` does not work in 0.2.18.** | No |
 | `plan show\|discard\|confirm\|apply` | Review or act on a process stop or device restart preview. | Target rights on apply |
 
 Use the job number printed at startup. A background program may stall when its output buffer fills. Bringing it to the foreground drains its output.
@@ -461,15 +469,15 @@ For `file recycle`, choose `list`, `put <path>`, `restore <id> [destination-fold
 | `explorer [path]` | Open the file browser at the requested location. | No |
 | `horizon <start\|stop\|restart\|status>` | Control the Horizon desktop. | No |
 | `installer [auto] <path>` | Open the package installer for a bundle. | No |
-| `linux-app [PROGRAM [ARG...]]` | Start a program in a Linux terminal using its guest path. | No |
+| `linux-app [PROGRAM [ARG...]]` | Start a program in a Linux terminal using its guest path. Type it into the Shell window; it is interactive. | No |
 | `pkg list`<br>`pkg programs`<br>`pkg components`<br>`pkg info\|verify\|repair\|uninstall\|launch <id>`<br>`pkg inspect <path>`<br>`pkg install [--system\|--user] [--allow-unsigned] <path>`<br>`pkg preload verify` | Manage application bundles and check installed files. | No for user scope. System scope requires ZeroCore |
-| `run [-d\|--diag] <path> [--] [args...]`<br>`run --runtime native\|linux\|windows -- <program> [args...]` | Launch a file or choose the program runtime explicitly. | No |
+| `run [-d\|--diag] <path> [--] [args...]`<br>`run --runtime native\|linux\|windows -- <program> [args...]` | Launch a file or choose the program runtime explicitly. **`run --runtime linux` does not work in 0.2.18.** | No |
 | `runman [status]`<br>`runman autostart linux\|windows on\|off`<br>`runman start linux`<br>`runman start windows [optical [drive]]`<br>`runman stop linux\|windows`<br>`runman windows disable-admin`<br>`runman source mount <device> <drive>`<br>`runman source status <drive>`<br>`runman source unmount <drive> <id>`<br>`runman resources linux [memory <MiB>\|tasks <count>]` | Open Runtime Manager or change runtime settings. | Approval for protected changes |
 | `settings`<br>`settings debug layout on\|off` | Open Settings or switch layout debugging on or off. | No |
 | `shell` | Open a new Shell window with its own session. Also `terminal`. | No |
 | `taskmgr` | Open Task Manager. | No |
 
-The published images contain no Windows runtime, so the `windows` forms have nothing to start there. In 0.2.18 `run --runtime linux` does not work; use `linux-app` in the terminal. For Linux use a guest path. For a short Windows executable name, set a Windows program directory with `runtime bin` first. A native program in a byte pipeline needs an executable file. Use Ctrl+] to leave an attached guest console.
+The published images contain no Windows runtime, so the `windows` forms have nothing to start there. In 0.2.18 `run --runtime linux` does not work; type `linux-app` into the Shell window. For Linux use a guest path. For a short Windows executable name, set a Windows program directory with `runtime bin` first. A native program in a byte pipeline needs an executable file. Use Ctrl+] to leave an attached guest console.
 
 ### Processes
 

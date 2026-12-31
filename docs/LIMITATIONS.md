@@ -6,6 +6,8 @@
 
 Preview 2.1 is the installation image for download. I checked it in QEMU with KVM on four cores. Build 3306 has not been started on a physical machine; what I saw on my laptops was build 3304, the same version with a differently built driver kernel.
 
+**Added on 31 December 2026: QEMU on Windows.** The line “Not tested with this image: … QEMU on Windows” below was written before I ran that test, and it stayed in after I had. On 29 December 2026 I installed build 3306 with the launcher in [`tools/preview-2.1`](../tools/preview-2.1) in QEMU 11 on Windows 11: installation, first start, my own account, the desktop and Shell scripts. That much is tested. Not tested on the Windows host: Linux programs, repeated starts and the network. Windows is the host in that test. The image contains no Windows runtime, so no Windows program runs inside Aurea OS there. Every record is in [RESULTS.md](RESULTS.md).
+
 | Fault | Effect |
 |---|---|
 | Graphics driver trial | `display driver use universal` asks for a confirmation with F5 within 20 seconds and shows no countdown. On laptops F5 may need the Fn key. The picture does not visibly change. After three trials without confirmation the driver is locked until `display driver use basic`. |
@@ -14,11 +16,14 @@ Preview 2.1 is the installation image for download. I checked it in QEMU with KV
 | Shutdown | Can be refused with "busy" shortly after the start, while the volume is being checked. |
 | Wireless on the HP EliteBook 840 G8 | The Intel card lost its carrier after about eleven minutes and did not reconnect by itself. Disconnecting and connecting again in Settings, or a restart, brings it back. The cause of the drop is not known. |
 | Chrome for Linux on the HP | Sound crackles and video stutters. |
+| Linux programs from scripts | `run --runtime linux` and `jobs start linux` do not work in 0.2.18. A script that uses them waits until its time limit and ends with `timeout`. Typing `linux-app` into the Shell window works. |
 | Clock card | Shows the date in German in an otherwise English system. |
 | Processor clock on the HP EliteBook 840 G8 | At times the processor runs at 400 MHz instead of about 3,900, and everything stays slow, also across a restart. The system does not report it. Seen with several builds since 0.2.11; cause unknown. |
 | Desktop pauses | The desktop stops for 0.3 to 0.4 seconds now and then while the program list waits for the file system. New in 0.2.18. |
 
-Not tested with this image: one core, a real USB stick, QEMU on Windows, AMD processors.
+Not tested with this image: one core, a real USB stick, AMD processors, and on a Windows host everything beyond installation, account, desktop and Shell scripts.
+
+Not in this image: a Windows runtime, a hardware graphics driver, graphics acceleration and the newer DirectFS launch path.
 
 ## Earlier state: Milestone 2 (version 0.2.9)
 

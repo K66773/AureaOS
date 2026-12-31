@@ -4,13 +4,15 @@ Preview 2.1 is version 0.2.18, build 3306. This page takes you from the download
 
 What I have checked: the installation in QEMU on Linux (with KVM) and on Windows, from the published file. What I have not checked with this build: a real USB stick and a real computer. That part of this page is marked.
 
+Once you are at the desktop, [TRY.md](preview-2.1/TRY.md) has four short tests with the output to look for. [RESULTS.md](RESULTS.md) lists what I ran on each host.
+
 Do not install it on a computer whose data you need. Installing erases the disk you choose.
 
 ## 1. Download and check
 
 From the [release page](../../../releases/tag/preview-2.1), download:
 
-- `AureaOS-Preview-2.1-build03306.zip` (298 MB)
+- `AureaOS-Preview-2.1-build03306.zip`, 284 MiB (297,887,901 bytes). GitHub lists it as 284 MB.
 - `SHA256SUMS.txt`
 
 Check the zip before you unpack it.
@@ -29,7 +31,7 @@ grep 'build03306.zip$' SHA256SUMS.txt | sha256sum -c -
 
 The value must match the line for the zip in `SHA256SUMS.txt`. If it does not, download again.
 
-Unpack the zip. It contains one file, `AureaOS-Preview-2.1-build03306.img` (3.6 GB). That file is the installation medium.
+Unpack the zip. It contains one file, `AureaOS-Preview-2.1-build03306.img`, 3.35 GiB (3,595,567,104 bytes). That file is the installation medium. The empty virtual disk you install to is a third size: 16 GiB.
 
 ## 2. Choose how to run it
 
@@ -43,7 +45,7 @@ Unpack the zip. It contains one file, `AureaOS-Preview-2.1-build03306.img` (3.6 
 
 I used QEMU 8.2.2 on Ubuntu 24.04 with four virtual processors. You need `qemu-system-x86`, `ovmf` and `unzip`, and a processor with virtualisation switched on.
 
-Put the zip and `SHA256SUMS.txt` in one folder and open a shell there. This block checks both files and creates an empty 16 GB disk in a new folder `aurea-03306`. It stops if that folder already exists.
+Put the zip and `SHA256SUMS.txt` in one folder and open a shell there. This block checks both files and creates an empty 16 GiB disk in a new folder `aurea-03306`. It stops if that folder already exists.
 
 ```sh
 (
@@ -83,21 +85,40 @@ Start the installer:
 )
 ```
 
-The window shows the first screen of [step 5](#5-install). Install to the 16 GB disk and shut down when the installer has finished.
+The window shows the first screen of [step 5](#5-install). Install to the 16 GiB disk and shut down when the installer has finished.
 
-For every later start, run the second block without the two lines that contain `usbdisk`, and add `,bootindex=1` right after `bus=sata.0`.
+For every later start, leave the installer out and start from the virtual disk. This is the installer command without the two lines that contain `usbdisk`, with `,bootindex=1` added after `bus=sata.0`. Run it from the same download directory.
+
+```sh
+(
+  set -eu
+  cd aurea-03306
+  qemu-system-x86_64 -machine q35,usb=off,kernel-irqchip=split \
+    -enable-kvm -cpu host -smp 4,sockets=1,cores=4,threads=1 -m 4096M \
+    -device virtio-vga,edid=on,xres=1280,yres=800 \
+    -drive if=pflash,format=raw,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd \
+    -drive if=pflash,format=raw,file=vars.fd \
+    -device qemu-xhci,id=usbhost -device usb-tablet,bus=usbhost.0 \
+    -device ich9-ahci,id=sata \
+    -drive if=none,id=internal,file=disk.img,format=raw,discard=unmap,detect-zeroes=unmap \
+    -device ide-hd,drive=internal,bus=sata.0,bootindex=1 \
+    -netdev user,id=net0 -device e1000,netdev=net0
+)
+```
+
+I have checked this written-out block for shell syntax only. My installation test started the disk with the project’s own test setup, not with this exact text. If the installer appears again, the VM started from the wrong medium; you don’t need to erase the disk a second time.
 
 ## 3b. Virtual machine on Windows (QEMU)
 
 I used QEMU 11 on Windows 11.
 
 1. Install [QEMU for Windows](https://www.qemu.org/download/#windows).
-2. Download the three files in [`tools/preview-2.1`](../tools/preview-2.1) into one folder. Put the zip and `SHA256SUMS.txt` next to them.
-3. Run `Start in QEMU.cmd`. It checks the image, creates an empty 16 GB disk in the folder `aurea-vm` and starts the installer.
+2. Save the three files in [`tools/preview-2.1`](../tools/preview-2.1) into one folder: [Start in QEMU.cmd](https://github.com/K66773/AureaOS/raw/main/tools/preview-2.1/Start%20in%20QEMU.cmd), [aurea-install-vm.ps1](https://github.com/K66773/AureaOS/raw/main/tools/preview-2.1/aurea-install-vm.ps1) and [aurea-preview-image.ps1](https://github.com/K66773/AureaOS/raw/main/tools/preview-2.1/aurea-preview-image.ps1). Each link opens the file as text: save it with **Save as** (Ctrl+S) and keep its name. Check that none was saved as a web page or with an extra `.txt`. Or [download the repository as a ZIP](https://github.com/K66773/AureaOS/archive/refs/heads/main.zip) and take the three files from `tools/preview-2.1`. Put the zip and `SHA256SUMS.txt` next to them.
+3. Open a Command Prompt in that folder and run `"Start in QEMU.cmd"`. It checks the image, creates an empty 16 GiB disk in the folder `aurea-vm` and starts the installer. `"Start in QEMU.cmd" -WhatIf` prints what it would do and starts nothing. The folder name may contain spaces.
 4. Install as in [step 5](#5-install). At "AureaOS is installed", close the QEMU window.
 5. Open a Command Prompt in the folder and run `"Start in QEMU.cmd" -Installed`. The system starts from the virtual disk.
 
-I did not start Linux programs in this configuration.
+I did not start Linux programs in this configuration. The launcher asks QEMU for WHPX and falls back to TCG, which is slow. My report does not say which of the two ran.
 
 ## 4. USB stick on a computer
 
@@ -173,7 +194,7 @@ The first start from the disk asks a few questions:
 
   `ps | sort pid | first 2 | select pid,name | json` shows a pipeline. A script cannot give itself administrator rights. [SHELL.md](SHELL.md) has the complete syntax, twelve example scripts and the commands.
 - **Updates**: `update status` shows the installed build, `update check` looks for a new one.
-- **Linux programs**: `linux-app /bin/uname -a` runs a program of the Linux runtime in the Shell. I ran it in QEMU with KVM. [PROGRAMS.md](PROGRAMS.md) lists what I tried.
+- **Linux programs**: type `linux-app /bin/uname -a` into the Shell window. It runs a program of the Linux runtime. I ran it in QEMU with KVM on Linux, not on the Windows host. From a script, `run --runtime linux` and `jobs start linux` end with `timeout` in 0.2.18. [PROGRAMS.md](PROGRAMS.md) lists what I tried.
 - **Graphics driver**: `display driver status` shows the active one.
 - **Diagnostics**: `diagnostics status` shows whether they are on.
 - **Shut down** from Start, or `shutdown` in the Shell. It asks before it does it.

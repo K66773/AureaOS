@@ -7,6 +7,7 @@ This page keeps what I wrote for the earlier milestones. The current release is 
 | [Milestone 1](../../../releases/tag/milestone-1) | 24 November 2026 | First public image |
 | [Milestone 1.1](../../../releases/tag/milestone-1.1) | 26 November 2026 | Live image for QEMU, build 2450. Nothing is kept across a restart. |
 | [Milestone 2](../../../releases/tag/milestone-1.2) | 26 December 2026 | Notes on the installed system. No image was attached. |
+| [Preview 2.1](../../../releases/tag/preview-2.1) | 29 December 2026 | Installation image, 0.2.18, build 3306. The current release; not described on this page. |
 
 ## Milestone 2: installation and updates (December 2026)
 

@@ -1,6 +1,8 @@
 # Tested programs
 
-State of 27 December 2026. Aurea OS runs programs made for Windows and for Linux without changing them. This page lists every program on my two test lists with what I saw. The groups say how far each one was checked. The same lists, kept current, are at [dotrock.info](https://dotrock.info/programs.html).
+State of 27 December 2026. These are results from my development builds. **The Windows programs need a separate Windows runtime that no public image contains, so you cannot repeat that part with Preview 2.1.** The Linux runtime is in Preview 2.1; the shortest test there is one command, see [TRY.md](preview-2.1/TRY.md#run-one-linux-program).
+
+In those builds Aurea OS runs programs made for Windows and for Linux without changing them. This page lists every program on my two test lists with what I saw. The groups say how far each one was checked. The same lists, kept current, are at [dotrock.info](https://dotrock.info/programs.html).
 
 **Everything here was checked in a virtual machine, where Aurea OS itself runs inside QEMU.** That makes every time slower than on a real computer. On my test laptop, an ASUS X555LA, 7-Zip, Rufus, the command prompt and the Visual C++ setup have run. Its own reports from 27 December 2026 give two times: the 7-Zip file manager had its window after 9 seconds, Rufus 4.14 after 40. Chrome for Linux has started there too. The lists as a whole have not been measured on hardware.
 

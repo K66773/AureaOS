@@ -1,5 +1,7 @@
 # Aura command reference
 
+> **Historical.** This page describes Milestone 1, build 02416, where the command window was called Aura. It is kept for the older images. For Preview 2.1 (0.2.18, build 3306) the window is called Shell and its guide is [SHELL.md](SHELL.md). Commands and output on this page can differ from the current build.
+
 Aura is the Aurea OS command environment. Open it from the taskbar (the `>_` icon), from the desktop icon *Aura Shell*, or from the Start menu.
 
 This reference covers build 02416. Status values:
@@ -21,7 +23,7 @@ This reference covers build 02416. Status values:
 
 Aura commands are part of Aurea OS. Some share names with Unix tools (`ls`, `cd`, `ps`, `kill`), but they are separate implementations with their own options.
 
-GNU Bash is different: `bash` starts a shell inside the Linux driver domain (see the README's [GNU Bash section](../README.md#gnu-bash-and-linux-integration)). Inside it, the prompt changes to `root@linux:~#`, and commands are the Bash built-ins and BusyBox tools of a small Linux system. They act on the Linux guest's own in-memory file system, not on Aurea's C: drive.
+GNU Bash is different: `bash` starts a shell inside the Linux driver domain (see [LINUX_GUEST.md](LINUX_GUEST.md)). Inside it, the prompt changes to `root@linux:~#`, and commands are the Bash built-ins and BusyBox tools of a small Linux system. They act on the Linux guest's own in-memory file system, not on Aurea's C: drive.
 
 | Key | In a Bash session |
 |---|---|
