@@ -70,7 +70,7 @@ Version 0.2.18 exists as two builds: 3304 is the update my HP laptop received, 3
 | Use the Shell and write a script | [SHELL.md](docs/SHELL.md) | Build 3306 |
 | See every result with its setup | [RESULTS.md](docs/RESULTS.md), [releases/](docs/releases) as JSON | All public builds |
 | Know what is broken or missing | [LIMITATIONS.md](docs/LIMITATIONS.md), [Issues](https://github.com/K66773/AureaOS/issues) | Preview 2.1, then older builds |
-| Understand updates and the way back | [UPDATES.md](docs/UPDATES.md) | 0.2.9 to 0.2.18; the current update is 0.2.22 |
+| Understand updates and the way back | [UPDATES.md](docs/UPDATES.md) | 0.2.9 to 0.2.18 |
 | Read about the disk layout and AureaFS | [INSTALL_DISK.md](docs/INSTALL_DISK.md) | 0.2.9 and later |
 | Read about the kernel, the Linux guest and SoftCPU | [ARCHITECTURE.md](docs/ARCHITECTURE.md), [LINUX_GUEST.md](docs/LINUX_GUEST.md), [SOFTCPU.md](docs/SOFTCPU.md) | Milestone 1 and 1.1 |
 | See which Windows and Linux programs I tried | [PROGRAMS.md](docs/PROGRAMS.md), [RUNTIME_LICENCES.md](docs/RUNTIME_LICENCES.md) | Development builds, each entry dated |

@@ -1,6 +1,6 @@
 # Updating an installed system
 
-**Current update: 0.2.22 (development build 3413), on the update server since 1 January 2027.** It is the first build there since 0.2.18; the versions in between only went to my own laptop. I ran the update in QEMU with KVM on four cores from the two development builds before it, and the way back to the previous one. My HP EliteBook 840 G8 took it the same day and started it at the first attempt, with the driver domain and Wi-Fi up. I have not yet run it from the Preview 2.1 image. What changed is in the [journal](https://dotrock.info/journal/2027-01-01-0-2-22-the-driver-domain-after-an-update.html).
+**Current update on the public server: 0.2.18 (development build 3304).** On 1 January 2027 I put 0.2.22 (build 3413) there for about half an hour and took it off again. It contains parts I am not ready to publish, and a system installed from the Preview 2.1 image did not find it: its update page said the server did not answer. I have not found the cause yet. 0.2.22 is a development build on my own HP EliteBook 840 G8, where it started at the first attempt with the driver domain and Wi-Fi up. What changed in it is in the [journal](https://dotrock.info/journal/2027-01-01-0-2-22-the-driver-domain-after-an-update.html).
 
 The rest of this page describes the update system as of version 0.2.18 (development build 3304).
 
