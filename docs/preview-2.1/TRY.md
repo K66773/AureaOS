@@ -39,24 +39,33 @@ If the ZIP fails the checksum check, stop. The unpacked image has its own checks
 
 ## 2A. Windows host
 
-1. Install QEMU for Windows. The documented setup uses Windows 11 and QEMU 11.
-2. Open [the Preview 2.1 tools folder](https://github.com/K66773/AureaOS/tree/main/tools/preview-2.1). Save the three files below next to the ZIP and checksum file. Each link opens the file as text: save it with **Save as** (Ctrl+S) under the same name, without an extra `.txt`.
-   - [Start in QEMU.cmd](https://github.com/K66773/AureaOS/raw/main/tools/preview-2.1/Start%20in%20QEMU.cmd)
-   - [aurea-install-vm.ps1](https://github.com/K66773/AureaOS/raw/main/tools/preview-2.1/aurea-install-vm.ps1)
-   - [aurea-preview-image.ps1](https://github.com/K66773/AureaOS/raw/main/tools/preview-2.1/aurea-preview-image.ps1)
-3. Open **Command Prompt** in that folder. You can type `cmd` into File Explorer’s address bar and press Enter. To see the proposed steps first, run `"Start in QEMU.cmd" -WhatIf`.
-4. Run `"Start in QEMU.cmd"`. The launcher verifies the files and creates a 16 GiB virtual disk under `aurea-vm`. If that folder already holds a VM you need, keep it. Use a fresh folder for a new test.
-5. Go to step 3 below. After installation, return to that same Command Prompt for the installed boot.
+The documented setup uses Windows 11 and QEMU 11. The commands work in Windows PowerShell 5.1 and in a Command Prompt.
 
-If the launcher stops, it says why. These are its messages for the three most likely mistakes:
+1. Download `AureaOS-Preview-2.1-tools.zip` from the [release page](https://github.com/K66773/AureaOS/releases/tag/preview-2.1) and unpack it next to the ZIP and the checksum file.
+2. Open PowerShell in the folder of the tools. You can type `powershell` into File Explorer’s address bar and press Enter. To see the proposed steps first, run
+
+   ```powershell
+   .\Aurea-Preview-VM.cmd -WhatIf
+   ```
+
+3. Run
+
+   ```powershell
+   .\Aurea-Preview-VM.cmd
+   ```
+
+   If QEMU is not installed, the tool asks whether to install it with `winget`, looks again and goes on. It verifies the files and creates a 16 GiB virtual disk under `aurea-vm`. If that folder already holds a VM you need, keep it. Use a fresh folder for a new test.
+4. Go to step 3 below. After installation, start the tool again for the installed boot.
+
+If the tool stops, it says why. These are its messages for the three most likely mistakes:
 
 | Message | What to do |
 |---|---|
-| `Place one AureaOS-Preview-*.zip or AureaOS-Preview-*.img and SHA256SUMS.txt next to the scripts.` | The ZIP is not in the folder of the three files. |
-| `SHA256SUMS.txt is missing. Download it from the Preview release and place it next to the image or ZIP.` | Save the checksum file into the same folder. |
-| `The virtual disk or its UEFI variable store is missing. Run "Start in QEMU.cmd" to install AureaOS first.` | You ran `-Installed` before an installation. |
+| `The Preview 2.1 image was not found. Place AureaOS-Preview-2.1-build03306.zip and SHA256SUMS.txt next to this tool.` | The ZIP is in none of the folders the tool looks in (its own folder, the folder above it, and a folder named `AureaOS-Preview-2.1-build03306` in either), and you declined the download. |
+| `SHA256SUMS.txt is missing. Download it from the Preview 2.1 release and place it next to the image or ZIP.` | Save the checksum file next to the ZIP. |
+| `There is no virtual disk yet. Start Aurea-Preview-VM.cmd without options to install Aurea OS first.` | You ran `-Installed` before an installation. |
 
-The launcher asks QEMU for WHPX first. If WHPX is unavailable, QEMU falls back to TCG, which is slow. Write down which one you got.
+The tool asks QEMU for WHPX first. If WHPX is unavailable, QEMU falls back to TCG, which is slow. Write down which one you got.
 
 ## 2B. Linux host
 
@@ -75,10 +84,10 @@ The launcher asks QEMU for WHPX first. If WHPX is unavailable, QEMU falls back t
 
 Nothing is written to the virtual disk before **Erase and install**. Up to that point you can close the QEMU window and start over.
 
-**Windows installed boot** — in the same Command Prompt run
+**Windows installed boot** — in the same PowerShell window run
 
-```bat
-"Start in QEMU.cmd" -Installed
+```powershell
+.\Aurea-Preview-VM.cmd -Installed
 ```
 
 **Linux installed boot** — start in the original download directory. Keep `vars.fd` and `disk.img` together. This Bash example applies the changes described at the end of that Linux section. It drops the installer and boots SATA, with the same options as the second command in that section, and first checks that the three files are readable. I have checked the command below for shell syntax only. My installation test used the project’s own setup.

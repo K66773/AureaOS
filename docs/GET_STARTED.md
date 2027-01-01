@@ -110,15 +110,22 @@ I have checked this written-out block for shell syntax only. My installation tes
 
 ## 3b. Virtual machine on Windows (QEMU)
 
-I used QEMU 11 on Windows 11.
+I used QEMU 11 on Windows 11. The commands below work in Windows PowerShell 5.1 and in a Command Prompt.
 
-1. Install [QEMU for Windows](https://www.qemu.org/download/#windows).
-2. Save the three files in [`tools/preview-2.1`](../tools/preview-2.1) into one folder: [Start in QEMU.cmd](https://github.com/K66773/AureaOS/raw/main/tools/preview-2.1/Start%20in%20QEMU.cmd), [aurea-install-vm.ps1](https://github.com/K66773/AureaOS/raw/main/tools/preview-2.1/aurea-install-vm.ps1) and [aurea-preview-image.ps1](https://github.com/K66773/AureaOS/raw/main/tools/preview-2.1/aurea-preview-image.ps1). Each link opens the file as text: save it with **Save as** (Ctrl+S) and keep its name. Check that none was saved as a web page or with an extra `.txt`. Or [download the repository as a ZIP](https://github.com/K66773/AureaOS/archive/refs/heads/main.zip) and take the three files from `tools/preview-2.1`. Put the zip and `SHA256SUMS.txt` next to them.
-3. Open a Command Prompt in that folder and run `"Start in QEMU.cmd"`. It checks the image, creates an empty 16 GiB disk in the folder `aurea-vm` and starts the installer. `"Start in QEMU.cmd" -WhatIf` prints what it would do and starts nothing. The folder name may contain spaces.
-4. Install as in [step 5](#5-install). At "AureaOS is installed", close the QEMU window.
-5. Open a Command Prompt in the folder and run `"Start in QEMU.cmd" -Installed`. The system starts from the virtual disk.
+1. Download `AureaOS-Preview-2.1-tools.zip` from the [Preview 2.1 release](../../../releases/tag/preview-2.1) and unpack it. Put the folder next to the image ZIP and `SHA256SUMS.txt`, or leave the image out: the tool offers to download it.
+2. Double-click `Aurea-Preview-VM.cmd`. Or open PowerShell in the folder of the tools and enter:
 
-I did not start Linux programs in this configuration. The launcher asks QEMU for WHPX and falls back to TCG, which is slow. My report does not say which of the two ran.
+   ```powershell
+   .\Aurea-Preview-VM.cmd
+   ```
+
+   If QEMU is not installed, the tool asks whether to install it with `winget`, then looks again and goes on. It checks the image, creates an empty 16 GiB disk in the folder `aurea-vm` and starts the installer. `.\Aurea-Preview-VM.cmd -WhatIf` prints what it would do and starts nothing.
+3. Install as in [step 5](#5-install). At "AureaOS is installed", close the QEMU window.
+4. Start `Aurea-Preview-VM.cmd` again and press Enter at the question. The system starts from the virtual disk. `.\Aurea-Preview-VM.cmd -Installed` does the same without asking.
+
+The tool asks QEMU for WHPX and falls back to TCG, which is slow. [The tools folder](../tools/preview-2.1) has every option and message.
+
+With these tools I ran this much on Windows 11 in PowerShell 5.1: finding the image, unpacking it, the checksum and the start of the virtual machine up to "Welcome to AureaOS". I have not run a whole installation with this version of the tools, the question about installing QEMU, the download of the image by the tool, or writing a stick. I did not start Linux programs in this configuration.
 
 ## 4. USB stick on a computer
 

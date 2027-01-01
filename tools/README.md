@@ -1,6 +1,8 @@
 # Tools
 
-The tools for the current release, Preview 2.1, are in [`preview-2.1`](preview-2.1). The files in this folder belong to the Milestone 1.1 live image.
+The tools for the current release, Preview 2.1, are in [`preview-2.1`](preview-2.1) and as `AureaOS-Preview-2.1-tools.zip` on the [release page](../../../releases/tag/preview-2.1): `Aurea-Preview-VM.cmd` starts the image in QEMU on Windows, `Aurea-Preview-USB.cmd` writes it to a USB drive.
+
+The files in this folder belong to the Milestone 1.1 live image.
 
 | File | Purpose |
 |---|---|
