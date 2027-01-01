@@ -64,6 +64,8 @@ Put the zip and `SHA256SUMS.txt` in one folder and open a shell there. This bloc
 )
 ```
 
+Under WSL, work in a folder of the Linux file system, for example in your home directory, and not under `/mnt/c`. On a Linux file system the empty disk takes a few kilobytes and grows with its contents. On a Windows drive it takes the full 16 GiB at once.
+
 Start the installer:
 
 ```sh
