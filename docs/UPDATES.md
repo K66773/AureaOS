@@ -1,5 +1,9 @@
 # Updating an installed system
 
+**Current update: 0.2.22 (development build 3413), on the update server since 1 January 2027.** It is the first build there since 0.2.18; the versions in between only went to my own laptop. I ran the update in QEMU with KVM on four cores from the two development builds before it, and the way back to the previous one. I have not yet run it from the Preview 2.1 image, and not on a laptop. What changed is in the [journal](https://dotrock.info/journal/2027-01-01-0-2-22-the-driver-domain-after-an-update.html).
+
+The rest of this page describes the update system as of version 0.2.18 (development build 3304).
+
 This page describes updates to an installed Aurea OS system as of version 0.2.18 (development build 3304). I tested earlier updates in QEMU and on my ASUS X555LA. The installation image for download is Preview 2.1, build 3306: the same version, a different build. See [INSTALL_DISK.md](INSTALL_DISK.md) for the disk layout.
 
 I tested the update from 0.2.17 to 0.2.18 in QEMU with KVM, over the network with four cores, on two disks. One was freshly installed with 0.2.17. The other was installed with 0.2.15 and had reached 0.2.17 through an update, like my laptops. Both started build 3304 with its driver domain and started again after a power cut. The update replaced 9 files and kept 127. No files were missing. The first build for this version, 3303, passed on the fresh disk and failed on the updated one: the driver domain refused its new files and the system would have come up without Wi-Fi. I did not publish it. I haven't tested 0.2.18 with one core, from a stick or on either laptop.
