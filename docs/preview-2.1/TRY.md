@@ -71,7 +71,7 @@ The tool asks QEMU for WHPX first. If WHPX is unavailable, QEMU falls back to TC
 
 1. The reference setup uses Ubuntu 24.04, QEMU 8.2.2, KVM, four virtual CPUs and 4096 MiB of guest RAM. Check that `qemu-system-x86_64`, `qemu-img`, OVMF, `unzip` and access to KVM are available.
 2. Open a terminal in the folder containing the two downloads. Open [the Linux section of the installation instructions](https://github.com/K66773/AureaOS/blob/main/docs/GET_STARTED.md#3-virtual-machine-on-linux-qemu-with-kvm). Check that the top of that page still names build 3306.
-3. Run the first block in that section once. It checks the ZIP and the extracted image and prepares `aurea-03306/vars.fd` and an empty `aurea-03306/disk.img`. Continue only after both file checks pass and disk creation succeeds.
+3. Run the first block in that section once. It checks the ZIP and the extracted image and prepares `aurea-03306/vars.fd` and an empty `aurea-03306/disk.qcow2`. Continue only after both file checks pass and disk creation succeeds.
 4. From the same download directory run the second block in that section, introduced with **Start the installer**. It attaches the installation image as removable storage and the blank 16 GiB disk as the installation target. Keep the commands handy for step 3.
 
 ## 3. Install and start from the new disk
@@ -90,14 +90,14 @@ Nothing is written to the virtual disk before **Erase and install**. Up to that 
 .\Aurea-Preview-VM.cmd -Installed
 ```
 
-**Linux installed boot** — start in the original download directory. Keep `vars.fd` and `disk.img` together. This Bash example applies the changes described at the end of that Linux section. It drops the installer and boots SATA, with the same options as the second command in that section, and first checks that the three files are readable. I have checked the command below for shell syntax only. My installation test used the project’s own setup.
+**Linux installed boot** — start in the original download directory. Keep `vars.fd` and `disk.qcow2` together. This Bash example applies the changes described at the end of that Linux section. It drops the installer and boots SATA, with the same options as the second command in that section, and first checks that the three files are readable. I have checked the command below for shell syntax only. My installation test used the project’s own setup.
 
 ```bash
 (
   set -eu
   cd aurea-03306
   firmware=/usr/share/OVMF/OVMF_CODE_4M.fd
-  for required in "$firmware" vars.fd disk.img; do
+  for required in "$firmware" vars.fd disk.qcow2; do
     if [ ! -r "$required" ]; then
       printf 'Cannot read %s\n' "$required" >&2
       exit 1
@@ -114,7 +114,7 @@ Nothing is written to the virtual disk before **Erase and install**. Up to that 
     -device qemu-xhci,id=usbhost
     -device usb-tablet,bus=usbhost.0
     -device ich9-ahci,id=sata
-    -drive if=none,id=internal,file=disk.img,format=raw,discard=unmap,detect-zeroes=unmap
+    -drive if=none,id=internal,file=disk.qcow2,format=qcow2,discard=unmap,detect-zeroes=unmap
     -device ide-hd,drive=internal,bus=sata.0,bootindex=1
     -netdev user,id=net0
     -device e1000,netdev=net0

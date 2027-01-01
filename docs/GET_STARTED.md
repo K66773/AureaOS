@@ -60,11 +60,11 @@ Put the zip and `SHA256SUMS.txt` in one folder and open a shell there. This bloc
   awk -v file="$name.img" '$2 == file { print }' SHA256SUMS.txt |
     (cd aurea-03306 && sha256sum --strict -c -)
   cp /usr/share/OVMF/OVMF_VARS_4M.fd aurea-03306/vars.fd
-  qemu-img create -f raw aurea-03306/disk.img 16G
+  qemu-img create -f qcow2 aurea-03306/disk.qcow2 16G
 )
 ```
 
-Under WSL, work in a folder of the Linux file system, for example in your home directory, and not under `/mnt/c`. On a Linux file system the empty disk takes a few kilobytes and grows with its contents. On a Windows drive it takes the full 16 GiB at once.
+The virtual disk is a QCOW2 file and grows with its contents. Under WSL, work in a folder of the Linux file system, for example in your home directory, and not under `/mnt/c`. On 1 January 2027 I changed these blocks from a RAW file, because a RAW file takes the full 16 GiB at once when WSL creates it on a Windows drive. I checked that QEMU opens the new disk with both start blocks. I have not repeated the whole installation with them.
 
 Start the installer:
 
@@ -81,7 +81,7 @@ Start the installer:
     -device ich9-ahci,id=sata \
     -drive if=none,id=usbdisk,format=raw,snapshot=on,file=AureaOS-Preview-2.1-build03306.img \
     -device usb-storage,drive=usbdisk,bus=usbhost.0,removable=on,bootindex=1 \
-    -drive if=none,id=internal,file=disk.img,format=raw,discard=unmap,detect-zeroes=unmap \
+    -drive if=none,id=internal,file=disk.qcow2,format=qcow2,discard=unmap,detect-zeroes=unmap \
     -device ide-hd,drive=internal,bus=sata.0 \
     -netdev user,id=net0 -device e1000,netdev=net0
 )
@@ -102,7 +102,7 @@ For every later start, leave the installer out and start from the virtual disk. 
     -drive if=pflash,format=raw,file=vars.fd \
     -device qemu-xhci,id=usbhost -device usb-tablet,bus=usbhost.0 \
     -device ich9-ahci,id=sata \
-    -drive if=none,id=internal,file=disk.img,format=raw,discard=unmap,detect-zeroes=unmap \
+    -drive if=none,id=internal,file=disk.qcow2,format=qcow2,discard=unmap,detect-zeroes=unmap \
     -device ide-hd,drive=internal,bus=sata.0,bootindex=1 \
     -netdev user,id=net0 -device e1000,netdev=net0
 )
